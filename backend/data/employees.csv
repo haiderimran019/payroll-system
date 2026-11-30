@@ -1,0 +1,51 @@
+id,name,department,designation,basicSalary,phone,joinDate,active
+EMP001,Ahmed Khan,Engineering,Engineering Manager,236000.00,0300-1042756,2023-07-24,1
+EMP002,Ayesha Butt,Engineering,Senior Engineer,145000.00,0312-1052509,2020-11-06,1
+EMP003,Bilal Ahmed,Engineering,Senior Engineer,152000.00,0321-1038427,2024-04-04,1
+EMP004,Fatima Sheikh,Engineering,Software Engineer,93000.00,0333-1059001,2022-10-09,1
+EMP005,Hamza Hussain,Engineering,Software Engineer,104000.00,0345-1023065,2025-09-10,1
+EMP006,Zainab Mirza,Engineering,Software Engineer,89000.00,0301-1055980,2022-06-11,1
+EMP007,Usman Siddiqui,Engineering,Junior Developer,48000.00,0300-1001350,2018-12-07,1
+EMP008,Maryam Malik,Engineering,Junior Developer,55000.00,0312-1045791,2025-11-16,1
+EMP009,Ali Chaudhry,Engineering,Junior Developer,57000.00,0321-1064601,2019-11-06,1
+EMP010,Hira Raza,Engineering,Junior Developer,45000.00,0333-1052683,2018-10-26,1
+EMP011,Omar Abbasi,Sales,Sales Manager,232000.00,0345-1027273,2019-10-04,1
+EMP012,Sana Qureshi,Sales,Senior Sales Executive,158000.00,0301-1018358,2020-03-24,1
+EMP013,Hassan Khan,Sales,Senior Sales Executive,144000.00,0300-1035577,2023-02-20,1
+EMP014,Iqra Butt,Sales,Sales Executive,85000.00,0312-1045096,2020-02-01,0
+EMP015,Saad Ahmed,Sales,Sales Executive,101000.00,0321-1004019,2020-03-15,1
+EMP016,Amna Sheikh,Sales,Sales Executive,100000.00,0333-1000691,2020-06-21,1
+EMP017,Faisal Hussain,Sales,Sales Associate,45000.00,0345-1056365,2019-11-14,1
+EMP018,Mahnoor Mirza,Sales,Sales Associate,56000.00,0301-1032480,2024-08-25,1
+EMP019,Imran Siddiqui,Sales,Sales Associate,57000.00,0300-1001284,2025-03-03,1
+EMP020,Rabia Malik,Sales,Sales Associate,54000.00,0312-1047148,2018-06-15,1
+EMP021,Kamran Chaudhry,Operations,Operations Manager,228000.00,0321-1000121,2024-07-09,1
+EMP022,Nadia Raza,Operations,Senior Operations Officer,147000.00,0333-1047507,2024-01-23,1
+EMP023,Shoaib Abbasi,Operations,Senior Operations Officer,142000.00,0345-1006869,2023-12-12,1
+EMP024,Sadia Qureshi,Operations,Operations Officer,104000.00,0301-1037141,2020-07-27,1
+EMP025,Adeel Khan,Operations,Operations Officer,97000.00,0300-1001978,2024-12-13,1
+EMP026,Kiran Butt,Operations,Operations Officer,101000.00,0312-1046662,2024-04-27,1
+EMP027,Tariq Ahmed,Operations,Operations Assistant,64000.00,0321-1048394,2018-09-22,1
+EMP028,Noor Sheikh,Operations,Operations Assistant,49000.00,0333-1046011,2018-08-23,1
+EMP029,Waqas Hussain,Operations,Operations Assistant,49000.00,0345-1005618,2020-09-17,1
+EMP030,Mehwish Mirza,Operations,Operations Assistant,56000.00,0301-1062971,2022-12-27,1
+EMP031,Junaid Siddiqui,Finance,Finance Manager,220000.00,0300-1064568,2020-10-16,1
+EMP032,Areeba Malik,Finance,Senior Accountant,143000.00,0312-1054077,2018-05-20,1
+EMP033,Asad Chaudhry,Finance,Senior Accountant,144000.00,0321-1029654,2025-03-22,0
+EMP034,Saba Raza,Finance,Accountant,97000.00,0333-1030225,2019-10-27,1
+EMP035,Zeeshan Abbasi,Finance,Accountant,92000.00,0345-1053397,2021-11-18,1
+EMP036,Huma Qureshi,Finance,Accountant,96000.00,0301-1033230,2020-10-17,1
+EMP037,Naveed Khan,Finance,Accounts Assistant,51000.00,0300-1001816,2025-06-13,1
+EMP038,Laiba Butt,Finance,Accounts Assistant,49000.00,0312-1047707,2024-02-22,1
+EMP039,Rizwan Ahmed,Finance,Accounts Assistant,54000.00,0321-1025250,2022-02-17,1
+EMP040,Anam Sheikh,Finance,Accounts Assistant,63000.00,0333-1057772,2020-10-21,1
+EMP041,Danish Hussain,HR,HR Manager,228000.00,0345-1024181,2025-10-07,1
+EMP042,Farah Mirza,HR,Senior HR Officer,144000.00,0300-1001350,2025-10-12,1
+EMP043,Salman Siddiqui,HR,Senior HR Officer,140000.00,0300-1058777,2020-05-04,1
+EMP044,Javeria Malik,HR,HR Officer,94000.00,0312-1004318,2025-05-15,1
+EMP045,Owais Chaudhry,HR,HR Officer,93000.00,0321-1015740,2022-11-19,1
+EMP046,Bushra Raza,HR,HR Officer,96000.00,0333-1010523,2020-08-10,1
+EMP047,Haris Abbasi,HR,HR Assistant,63000.00,0345-1020375,2021-08-03,0
+EMP048,Aliza Qureshi,HR,HR Assistant,57000.00,0301-1027567,2025-07-09,1
+EMP049,Yasir Khan,HR,HR Assistant,60000.00,0300-1021539,2023-07-20,1
+EMP050,Komal Butt,HR,HR Assistant,62000.00,0312-1024839,2023-01-20,1
