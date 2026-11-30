@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+backend/server
+backend/server.exe
+backend/payroll_console
+backend/payroll_console.exe
+backend/tests/*_test
+backend/tests/*.exe
+.DS_Store
+.vercel
