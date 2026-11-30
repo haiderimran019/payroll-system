@@ -1,0 +1,12 @@
+# Render blueprint: creates the backend web service from backend/Dockerfile
+services:
+  - type: web
+    name: payroll-system-api
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: FRONTEND_URL
+        value: "*"
