@@ -19,3 +19,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   outline: 3px solid #93C5FD;
   outline-offset: 2px;
 }
+
+/* Print / Save as PDF: hide the menu and buttons, show only the payslip */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  main { margin-left: 0 !important; padding: 0 !important; }
+  .payslip { border: none !important; padding: 0 !important; max-width: 100% !important; }
+  @page { margin: 16mm; }
+}
