@@ -1,12 +1,14 @@
 // =============================================================
 // File: test_storage.cpp
-// What it does: Tests that the CSV files load and save correctly.
+// What it does: Tests that the CSV files load and save correctly,
+//               plus the login and password functions.
 // Owner: Daud
 // PF concepts: functions, file handling, conditionals
-// Build: g++ -std=c++17 -Iinclude tests/test_storage.cpp src/storage.cpp -o tests/storage_test
+// Build: g++ -std=c++17 -Iinclude tests/test_storage.cpp src/storage.cpp src/auth.cpp -o tests/storage_test
 // Run from the backend folder: ./tests/storage_test
 // =============================================================
 #include "storage.h"
+#include "auth.h"
 #include <iostream>
 
 int passed = 0, failed = 0;
@@ -51,6 +53,19 @@ int main() {
 
     string parts[5];
     check(splitLine("a,b,c", parts, 5) == 3 && parts[2] == "c", "splitLine cuts 3 parts");
+    // Login and password tests (auth.cpp)
+    loadUsers("data/users.csv", users, uc);
+    int who = -1;
+    check(checkLogin(users, uc, "admin", "admin123", who) && users[who].role == "admin", "admin login works");
+    check(checkLogin(users, uc, "emp001", "pass123", who) && users[who].empId == "EMP001", "emp001 login works");
+    check(!checkLogin(users, uc, "admin", "wrong", who), "wrong password refused");
+    check(!checkLogin(users, uc, "nobody", "pass123", who), "unknown user refused");
+    check(hashPassword("abc") == hashPassword("abc") && hashPassword("abc") != "abc", "hash is stable and not plain");
+    string error;
+    check(!changePassword(users, uc, "emp001", "pass123", "123", error), "short new password refused");
+    check(changePassword(users, uc, "emp001", "pass123", "newpass1", error), "password changed");
+    check(checkLogin(users, uc, "emp001", "newpass1", who), "login with new password");
+    check(makeToken().length() == 32, "token has 32 characters");
     cout << passed << " passed, " << failed << " failed" << endl;
     return failed == 0 ? 0 : 1;
 }
