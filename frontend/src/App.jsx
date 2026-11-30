@@ -13,6 +13,10 @@ import Dashboard from './pages/admin/Dashboard.jsx'
 import Employees from './pages/admin/Employees.jsx'
 import Attendance from './pages/admin/Attendance.jsx'
 import RunPayroll from './pages/admin/RunPayroll.jsx'
+import PayrollHistory from './pages/admin/PayrollHistory.jsx'
+import LeaveRequests from './pages/admin/LeaveRequests.jsx'
+import Reports from './pages/admin/Reports.jsx'
+import PayslipView from './pages/PayslipView.jsx'
 // PAGE IMPORTS
 
 const ADMIN_MENU = [
@@ -70,12 +74,16 @@ export default function App() {
 
   // Picks the component for the current page
   function renderPage() {
+    if (payslip) return <PayslipView payslip={payslip} onBack={() => setPayslip(null)} />
     const props = { goTo: navigate, notify, openPayslip: setPayslip, user }
     switch (page) {
       case 'dashboard': return <Dashboard {...props} />
       case 'employees': return <Employees {...props} />
       case 'attendance': return <Attendance {...props} />
       case 'run': return <RunPayroll {...props} />
+      case 'history': return <PayrollHistory {...props} />
+      case 'leaves': return <LeaveRequests {...props} />
+      case 'reports': return <Reports {...props} />
       // PAGE SWITCH
     }
     return <PageTitle title="Coming soon" subtitle="This page is being built." />
