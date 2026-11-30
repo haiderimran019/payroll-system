@@ -17,7 +17,10 @@ import PayrollHistory from './pages/admin/PayrollHistory.jsx'
 import LeaveRequests from './pages/admin/LeaveRequests.jsx'
 import Reports from './pages/admin/Reports.jsx'
 import PayslipView from './pages/PayslipView.jsx'
-// PAGE IMPORTS
+import MyDashboard from './pages/employee/MyDashboard.jsx'
+import MyPayslips from './pages/employee/MyPayslips.jsx'
+import MyLeaves from './pages/employee/MyLeaves.jsx'
+import MyProfile from './pages/employee/MyProfile.jsx'
 
 const ADMIN_MENU = [
   { key: 'dashboard', label: 'Dashboard' },
@@ -27,6 +30,7 @@ const ADMIN_MENU = [
   { key: 'history', label: 'Payroll History' },
   { key: 'leaves', label: 'Leave Requests' },
   { key: 'reports', label: 'Reports' },
+  { key: 'my-profile', label: 'Account' },
 ]
 
 const EMPLOYEE_MENU = [
@@ -84,9 +88,12 @@ export default function App() {
       case 'history': return <PayrollHistory {...props} />
       case 'leaves': return <LeaveRequests {...props} />
       case 'reports': return <Reports {...props} />
-      // PAGE SWITCH
+      case 'my-dashboard': return <MyDashboard {...props} />
+      case 'my-payslips': return <MyPayslips {...props} />
+      case 'my-leaves': return <MyLeaves {...props} />
+      case 'my-profile': return <MyProfile {...props} />
     }
-    return <PageTitle title="Coming soon" subtitle="This page is being built." />
+    return <PageTitle title="Page not found" />
   }
 
   return (
