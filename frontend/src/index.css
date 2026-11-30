@@ -1,0 +1,21 @@
+/* Global styles: Tailwind + our colours and font */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-navy: #0F172A;     /* sidebar */
+  --color-brand: #1D4ED8;    /* buttons, active menu item */
+  --color-page: #F4F6F9;     /* page background */
+  --color-line: #E2E8F0;     /* card borders */
+}
+
+body {
+  background: var(--color-page);
+  color: #0F172A;
+}
+
+/* Visible keyboard focus for accessibility */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #93C5FD;
+  outline-offset: 2px;
+}
