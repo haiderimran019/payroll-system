@@ -9,6 +9,10 @@ import { logout } from './api.js'
 import Sidebar from './components/Sidebar.jsx'
 import Login from './pages/Login.jsx'
 import { PageTitle } from './components/Status.jsx'
+import Dashboard from './pages/admin/Dashboard.jsx'
+import Employees from './pages/admin/Employees.jsx'
+import Attendance from './pages/admin/Attendance.jsx'
+import RunPayroll from './pages/admin/RunPayroll.jsx'
 // PAGE IMPORTS
 
 const ADMIN_MENU = [
@@ -67,7 +71,13 @@ export default function App() {
   // Picks the component for the current page
   function renderPage() {
     const props = { goTo: navigate, notify, openPayslip: setPayslip, user }
-    // PAGE SWITCH
+    switch (page) {
+      case 'dashboard': return <Dashboard {...props} />
+      case 'employees': return <Employees {...props} />
+      case 'attendance': return <Attendance {...props} />
+      case 'run': return <RunPayroll {...props} />
+      // PAGE SWITCH
+    }
     return <PageTitle title="Coming soon" subtitle="This page is being built." />
   }
 
