@@ -84,3 +84,21 @@ export const getMyDashboard = () => request('GET', '/api/me/dashboard')
 export const getMyPayslips = () => request('GET', '/api/me/payslips')
 export const getMyLeaves = () => request('GET', '/api/me/leaves')
 export const requestLeave = (leave) => request('POST', '/api/me/leaves', leave)
+
+// ---------- Gemini assistant (extra feature) ----------
+// Calls our own server function /api/assistant (same website), which talks to Gemini.
+export async function askAssistant(question, context) {
+  let response
+  try {
+    response = await fetch('/api/assistant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, context }),
+    })
+  } catch {
+    throw new Error('Cannot reach the assistant. Check your internet connection.')
+  }
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.error || 'The assistant could not answer.')
+  return data.answer
+}

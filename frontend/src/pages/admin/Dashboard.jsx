@@ -6,6 +6,7 @@ import { formatMoney, formatMonth } from '../../format.js'
 import StatCard from '../../components/StatCard.jsx'
 import Button from '../../components/Button.jsx'
 import Avatar from '../../components/Avatar.jsx'
+import Assistant from '../../components/Assistant.jsx'
 import { Loading, ErrorMessage, Card } from '../../components/Status.jsx'
 
 // "Good morning" / "Good afternoon" / "Good evening" from the computer's clock
@@ -135,6 +136,14 @@ export default function Dashboard({ goTo }) {
             </ul>
           )}
         </Card>
+      </div>
+
+      <div className="mt-6">
+        <Assistant title={'Ask about ' + formatMonth(data.currentMonth)}
+          context={{ month: data.currentMonth, activeEmployees: data.activeEmployees, payrollMonth: data.payrollMonth,
+            lastPayrollCost: data.lastPayrollCost, overtimeHours: data.overtimeHours, pendingLeaves: data.pendingLeaves,
+            costByDepartment: data.costByDepartment, monthTotals: data.monthTotals, flags: data.flags }}
+          suggestions={['Summarise this month', 'Which flag should I check first?', 'Which department costs the most?']} />
       </div>
     </div>
   )

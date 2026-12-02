@@ -2,6 +2,7 @@
 // "Print / Save as PDF" calls window.print(); the print styles in index.css hide the menu and buttons.
 import { formatMoneyExact, formatMonth } from '../format.js'
 import Button from '../components/Button.jsx'
+import Assistant from '../components/Assistant.jsx'
 
 // One line in the earnings or deductions table
 function Row({ label, value, bold }) {
@@ -71,6 +72,11 @@ export default function PayslipView({ payslip, onBack }) {
         </div>
         <p className="text-xs text-slate-500 mt-4">Tax: simplified slabs for this project, not official tax law. This is a computer-generated payslip.</p>
       </article>
+
+      <div className="max-w-3xl mt-6">
+        <Assistant title="Questions about this payslip?" context={{ payslip: p }}
+          suggestions={['Explain my deductions', 'How was my tax worked out?', 'What is provident fund?']} />
+      </div>
     </div>
   )
 }

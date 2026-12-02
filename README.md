@@ -22,6 +22,16 @@ A Programming Fundamentals lab project (Air University, Semester 1). The core of
 - Request leave and see its status
 - View profile and change password
 
+## Extra: Gemini assistant (web app only)
+
+Payslips and the admin dashboard have a small "ask a question" box (for example "How was my tax worked out?"). The page sends the question and the numbers on screen to `frontend/api/assistant.js`, a small Vercel server function, which asks Google Gemini and returns a short answer. The payroll numbers are always calculated by the C++ code; Gemini only explains them.
+
+- Get a free key at https://aistudio.google.com/apikey.
+- **Online:** add it on Vercel as the environment variable `GEMINI_API_KEY` (Production), then redeploy.
+- **On your computer:** put `GEMINI_API_KEY=your-key` in `frontend/.env.local` (this file is never committed) and run `npm run dev`.
+- Optional: `GEMINI_MODEL` picks the model (default `gemini-2.5-flash`).
+- The key is only read on the server and never appears in the website code.
+
 ## Screenshots
 
 _Add screenshots here: Login, Admin Dashboard, Employees, Run Payroll, Payslip, Employee Dashboard._

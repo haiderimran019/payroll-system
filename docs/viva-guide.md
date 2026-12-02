@@ -175,4 +175,5 @@ When the server starts, it loads all 5 CSV files into arrays **once**. After eve
 5. *Why `useState` and `useEffect`?* `useState` stores data that changes the screen; `useEffect` loads data from the API when a page opens or a filter changes.
 6. *Why no router?* A single `page` variable and a `switch` is simpler and enough for 12 pages.
 7. *How is the payslip printed?* The button calls `window.print()`; a print stylesheet hides the sidebar and buttons (`.no-print`).
+9. *What does Gemini do in your project?* It is an extra in the web app only. `api/assistant.js` sends the question and the payslip numbers to Gemini, which explains them in simple words. All calculations are done by our C++ functions; the key stays on the server.
 8. *Why is the data lost when Render restarts?* The free server has no permanent disk, so it starts again from the seed CSVs in the repository. A real system would use a database.
