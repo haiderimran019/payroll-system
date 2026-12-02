@@ -86,7 +86,7 @@ When the server starts, it loads all 5 CSV files into arrays **once**. After eve
 
 ## Bilal: Attendance, leave and console app
 
-**Files:** `include/attendance.h`, `src/attendance.cpp`, `include/leave.h`, `src/leave.cpp`, `src/console_main.cpp`, `tests/test_attendance.cpp`
+**Files:** `include/attendance.h`, `src/attendance.cpp`, `include/leave.h`, `src/leave.cpp`, `include/console.h`, `src/console_main.cpp`, `src/console_admin.cpp`, `tests/test_attendance.cpp`
 
 | Function | What it does |
 |---|---|
@@ -100,7 +100,9 @@ When the server starts, it loads all 5 CSV files into arrays **once**. After eve
 | `createLeave` | Validates dates and reason, counts days, gives the next ID, status "Pending". |
 | `updateLeaveStatus` | Changes a Pending request to Approved or Rejected. |
 | `getLeavesForEmployee`, `countPendingLeaves` | Filter by employee / count pending ones. |
-| `console_main.cpp` | Full text menu (admin and employee) using `while` + `switch`, calling every module. |
+| `askInt`, `askDouble` | Keep asking until the user types a valid number in range, so wrong input never breaks the menu. |
+| `console_main.cpp` | Login loop and employee menu (`while` + `switch`). |
+| `console_admin.cpp` | Admin menu: view, search, add, update, deactivate, sort, attendance, run payroll, payslips, flags, leave. |
 
 **How it connects:** the Attendance page sends one row to `/api/admin/attendance`, and the server calls my `saveAttendanceRecord`. Fahad's `runPayroll` uses my `findAttendanceIndex` to get each employee's month. The leave pages call my `createLeave` and `updateLeaveStatus`.
 
@@ -112,7 +114,8 @@ When the server starts, it loads all 5 CSV files into arrays **once**. After eve
 5. *Why a `while` loop around the menu?* The menu keeps showing until the user picks 0 (logout).
 6. *Can an approved leave be changed back?* No, `updateLeaveStatus` only changes requests that are still Pending.
 7. *Why is "YYYY-MM" compared as text?* Because the format has fixed width with leading zeros, text order is the same as date order, so `>` finds the latest month.
-8. *What is the console app for?* It is a backup that uses all the same modules without the web part, so the project still works if the internet fails.
+8. *What happens if I type letters in the menu?* `askInt` checks every character with `isdigit`; if it is not a valid number in range it prints "Invalid input" and asks again.
+9. *What is the console app for?* It is the main menu-driven program for the CCA. It uses all the same modules as the web version and works without the internet.
 
 ---
 

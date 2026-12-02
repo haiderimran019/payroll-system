@@ -46,13 +46,13 @@ payroll-system/
 │   ├── lib/        httplib.h, json.hpp
 │   ├── include/    models.h + one header per module
 │   ├── src/        employee, payroll, anomaly, attendance, leave, storage, auth,
-│   │               console_main.cpp, server_*.cpp
+│   │               console_main.cpp, console_admin.cpp, server_*.cpp
 │   ├── tests/      test_employee, test_payroll, test_attendance, test_storage
 │   ├── data/       employees.csv, attendance.csv, payroll.csv, leaves.csv, users.csv
 │   ├── build_server.sh / .bat, build_console.sh / .bat, Dockerfile
 ├── frontend/
 │   └── src/        api.js, App.jsx, components/, pages/
-├── docs/viva-guide.md
+├── docs/            CCA-report.md, viva-guide.md, sample-output.txt
 └── render.yaml
 ```
 
