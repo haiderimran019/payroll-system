@@ -1,32 +1,29 @@
 // =============================================================
 // File: console_main.cpp
-// What it does: A text-menu version of the payroll system that
-//               uses every module. Backup if the web part fails.
+// What it does: Starts the console (text menu) version of the
+//               payroll system: loads the files, asks for a login
+//               and shows the employee menu. The admin menu is in
+//               console_admin.cpp.
 // Owner: Bilal
-// PF concepts: menu with switch, loops, arrays, cin/cout,
-//              calling functions from other files
+// PF concepts: menu with switch, loops, input validation,
+//              arrays, cin/cout, calling functions from other files
 // =============================================================
-#include "models.h"
+#include "console.h"
 #include "storage.h"
-#include "employee.h"
-#include "attendance.h"
 #include "leave.h"
-#include "payroll.h"
-#include "anomaly.h"
 #include "auth.h"
 #include <iostream>
 #include <iomanip>
+#include <cstdlib>
+#include <cctype>
 
-// All data lives in these arrays while the program runs
-Employee employees[MAX_EMPLOYEES];   int empCount = 0;
+Employee employees[MAX_EMPLOYEES];     int empCount = 0;
 Attendance attendance[MAX_ATTENDANCE]; int attCount = 0;
-Payslip payslips[MAX_PAYSLIPS];      int payCount = 0;
-LeaveRequest leaves[MAX_LEAVES];     int leaveCount = 0;
-User users[MAX_USERS];               int userCount = 0;
-Flag flags[MAX_FLAGS];               int flagCount = 0;
-Employee temp[MAX_EMPLOYEES];        // used for search results
+Payslip payslips[MAX_PAYSLIPS];        int payCount = 0;
+LeaveRequest leaves[MAX_LEAVES];       int leaveCount = 0;
+User users[MAX_USERS];                 int userCount = 0;
 
-// Reads a whole line of text from the keyboard after showing a question
+// Reads a whole line of text after showing a question
 // VIVA: getline reads a full line so names with spaces work.
 string ask(string question) {
     cout << question;
@@ -35,134 +32,86 @@ string ask(string question) {
     return answer;
 }
 
+// Checks that text contains only digits (and maybe one dot / a minus sign)
+// VIVA: I loop over each character; a letter means the input is not a number.
+bool isNumberText(string text, bool allowDot) {
+    if (text == "") return false;
+    int dots = 0;
+    for (int i = 0; i < (int)text.length(); i++) {
+        if (text[i] == '-' && i == 0) continue;
+        if (text[i] == '.' && allowDot) { dots++; continue; }
+        if (!isdigit(text[i])) return false;
+    }
+    return dots <= 1;
+}
+
+// Keeps asking until the user types a whole number between min and max
+// VIVA: A while loop repeats the question until the input is valid, so wrong input never crashes the menu.
+int askInt(string question, int minValue, int maxValue) {
+    while (true) {
+        string text = ask(question);
+        if (isNumberText(text, false)) {
+            int value = atoi(text.c_str());
+            if (value >= minValue && value <= maxValue) return value;
+        }
+        cout << "  Invalid input. Please enter a number from " << minValue << " to " << maxValue << ".\n";
+    }
+}
+
+// Keeps asking until the user types a number that is at least minValue
+// VIVA: Same idea as askInt but allows decimals, used for salary, overtime and bonus.
+double askDouble(string question, double minValue) {
+    while (true) {
+        string text = ask(question);
+        if (isNumberText(text, true)) {
+            double value = atof(text.c_str());
+            if (value >= minValue) return value;
+        }
+        cout << "  Invalid input. Please enter a number of at least " << minValue << ".\n";
+    }
+}
+
+// Prints a separator line
+// VIVA: A small helper so every screen looks the same.
+void printLine() {
+    cout << "------------------------------------------------------------\n";
+}
+
 // Prints one payslip neatly
 // VIVA: setw lines the numbers up in columns so the payslip is easy to read.
 void printPayslip(Payslip s) {
-    cout << fixed << setprecision(2);
-    cout << "\n--- Payslip " << s.empId << " for " << s.month << " ---\n";
-    cout << setw(20) << left << "Basic" << s.basic << "\n";
-    cout << setw(20) << "House rent" << s.houseRent << "\n";
-    cout << setw(20) << "Medical" << s.medical << "\n";
-    cout << setw(20) << "Conveyance" << s.conveyance << "\n";
-    cout << setw(20) << "Overtime" << s.overtimePay << "\n";
-    cout << setw(20) << "Bonus" << s.bonus << "\n";
-    cout << setw(20) << "GROSS" << s.gross << "\n";
-    cout << setw(20) << "Absent deduction" << s.absentDeduction << "\n";
-    cout << setw(20) << "Provident fund" << s.providentFund << "\n";
-    cout << setw(20) << "Tax (simplified)" << s.tax << "\n";
-    cout << setw(20) << "NET PAY" << s.netPay << "\n";
+    cout << fixed << setprecision(2) << left;
+    printLine();
+    cout << "PAYSLIP  " << s.empId << "  for " << s.month << "\n";
+    printLine();
+    cout << setw(24) << "Basic" << s.basic << "\n";
+    cout << setw(24) << "House rent (45%)" << s.houseRent << "\n";
+    cout << setw(24) << "Medical (10%)" << s.medical << "\n";
+    cout << setw(24) << "Conveyance" << s.conveyance << "\n";
+    cout << setw(24) << "Overtime" << s.overtimePay << "\n";
+    cout << setw(24) << "Bonus" << s.bonus << "\n";
+    cout << setw(24) << "GROSS PAY" << s.gross << "\n";
+    cout << setw(24) << "Absent deduction" << s.absentDeduction << "\n";
+    cout << setw(24) << "Provident fund (5%)" << s.providentFund << "\n";
+    cout << setw(24) << "Tax (simplified)" << s.tax << "\n";
+    cout << setw(24) << "Total deductions" << s.totalDeductions << "\n";
+    cout << setw(24) << "NET PAY" << s.netPay << "\n";
+    printLine();
 }
 
 // Prints a list of employees as a table
-// VIVA: A for loop prints one row per employee.
+// VIVA: A for loop prints one row per employee; setw keeps the columns straight.
 void printEmployees(Employee list[], int count) {
+    if (count == 0) { cout << "  No employees found.\n"; return; }
+    cout << left << setw(8) << "ID" << setw(22) << "Name" << setw(13) << "Department"
+         << setw(12) << "Salary" << "Status\n";
+    printLine();
     for (int i = 0; i < count; i++) {
-        cout << list[i].id << "  " << setw(22) << left << list[i].name << setw(13) << list[i].department
-             << fixed << setprecision(0) << list[i].basicSalary << (list[i].active ? "" : "  (inactive)") << "\n";
+        cout << setw(8) << list[i].id << setw(22) << list[i].name << setw(13) << list[i].department
+             << setw(12) << fixed << setprecision(0) << list[i].basicSalary
+             << (list[i].active ? "Active" : "Inactive") << "\n";
     }
-}
-
-// Admin menu: loops until the admin chooses 0
-// VIVA: A while loop shows the menu again and again, and switch runs the chosen option.
-void adminMenu() {
-    int choice = -1;
-    while (choice != 0) {
-        cout << "\n=== ADMIN MENU ===\n1. List employees (sorted)\n2. Search by name\n3. Add employee\n"
-             << "4. Deactivate employee\n5. Enter attendance\n6. Run payroll\n7. View a payslip\n"
-             << "8. Anomaly flags\n9. Leave requests\n0. Logout\n";
-        choice = atoi(ask("Choice: ").c_str());
-        string error;
-        switch (choice) {
-        case 1: {
-            string by = ask("Sort by (name/salary/joinDate): ");
-            sortEmployees(employees, empCount, by);
-            printEmployees(employees, empCount);
-            break;
-        }
-        case 2: {
-            int found = 0;
-            searchByName(employees, empCount, ask("Name contains: "), temp, found);
-            printEmployees(temp, found);
-            break;
-        }
-        case 3: {
-            Employee e;
-            e.id = nextEmployeeId(employees, empCount);
-            e.name = ask("Name: ");
-            e.department = ask("Department: ");
-            e.designation = ask("Designation: ");
-            e.basicSalary = atof(ask("Basic salary: ").c_str());
-            e.phone = ask("Phone: ");
-            e.joinDate = ask("Join date (YYYY-MM-DD): ");
-            e.active = true;
-            if (addEmployee(employees, empCount, e, error)) {
-                saveEmployees("data/employees.csv", employees, empCount);
-                cout << "Added " << e.id << "\n";
-            } else cout << "Error: " << error << "\n";
-            break;
-        }
-        case 4:
-            if (deactivateEmployee(employees, empCount, ask("Employee ID: "), error)) {
-                saveEmployees("data/employees.csv", employees, empCount);
-                cout << "Done\n";
-            } else cout << "Error: " << error << "\n";
-            break;
-        case 5: {
-            Attendance a;
-            a.empId = ask("Employee ID: ");
-            a.month = ask("Month (YYYY-MM): ");
-            a.presentDays = atoi(ask("Present days: ").c_str());
-            a.absentDays = atoi(ask("Absent days: ").c_str());
-            a.leaveDays = atoi(ask("Leave days: ").c_str());
-            a.overtimeHours = atof(ask("Overtime hours: ").c_str());
-            a.bonus = atof(ask("Bonus: ").c_str());
-            if (saveAttendanceRecord(attendance, attCount, a, error)) {
-                saveAttendance("data/attendance.csv", attendance, attCount);
-                cout << "Saved\n";
-            } else cout << "Error: " << error << "\n";
-            break;
-        }
-        case 6: {
-            int made = 0;
-            string month = ask("Month (YYYY-MM): ");
-            if (runPayroll(month, employees, empCount, attendance, attCount, payslips, payCount, made, error)) {
-                savePayslips("data/payroll.csv", payslips, payCount);
-                cout << "Payroll created for " << made << " employees\n";
-            } else cout << "Error: " << error << "\n";
-            break;
-        }
-        case 7: {
-            string id = ask("Employee ID: ");          // ask one at a time so the order is fixed
-            string month = ask("Month (YYYY-MM): ");
-            int p = findPayslip(payslips, payCount, id, month);
-            if (p == -1) cout << "Payslip not found\n";
-            else printPayslip(payslips[p]);
-            break;
-        }
-        case 8: {
-            checkAnomalies(ask("Month (YYYY-MM): "), employees, empCount, attendance, attCount,
-                           payslips, payCount, flags, flagCount);
-            if (flagCount == 0) cout << "No flags\n";
-            for (int i = 0; i < flagCount; i++) cout << "! " << flags[i].empId << ": " << flags[i].message << "\n";
-            break;
-        }
-        case 9: {
-            for (int i = 0; i < leaveCount; i++) {
-                cout << leaves[i].id << ". " << leaves[i].empId << " " << leaves[i].fromDate << " to "
-                     << leaves[i].toDate << " (" << leaves[i].days << " days) " << leaves[i].status << "\n";
-            }
-            int id = atoi(ask("ID to decide (0 to skip): ").c_str());
-            if (id == 0) break;
-            if (updateLeaveStatus(leaves, leaveCount, id, ask("Approved or Rejected: "), error)) {
-                saveLeaves("data/leaves.csv", leaves, leaveCount);
-                cout << "Updated\n";
-            } else cout << "Error: " << error << "\n";
-            break;
-        }
-        case 0: break;
-        default: cout << "Invalid choice\n";
-        }
-    }
+    cout << count << " employee(s)\n";
 }
 
 // Employee menu: only shows the logged-in employee's own data
@@ -172,41 +121,47 @@ void employeeMenu(User me) {
     while (choice != 0) {
         cout << "\n=== EMPLOYEE MENU (" << me.empId << ") ===\n1. My payslips\n2. Request leave\n"
              << "3. My leave requests\n4. Change password\n0. Logout\n";
-        choice = atoi(ask("Choice: ").c_str());
+        choice = askInt("Choice: ", 0, 4);
         string error;
         switch (choice) {
-        case 1:
+        case 1: {
+            int shown = 0;
             for (int i = 0; i < payCount; i++) {
-                if (payslips[i].empId == me.empId) printPayslip(payslips[i]);
+                if (payslips[i].empId == me.empId) { printPayslip(payslips[i]); shown++; }
             }
+            if (shown == 0) cout << "  You have no payslips yet.\n";
             break;
+        }
         case 2: {
             string from = ask("From (YYYY-MM-DD): ");
             string to = ask("To (YYYY-MM-DD): ");
             string reason = ask("Reason: ");
             if (createLeave(leaves, leaveCount, me.empId, from, to, reason, error)) {
                 saveLeaves("data/leaves.csv", leaves, leaveCount);
-                cout << "Request sent\n";
-            } else cout << "Error: " << error << "\n";
+                cout << "  Request sent (" << leaves[leaveCount - 1].days << " days, Pending).\n";
+            } else cout << "  Error: " << error << "\n";
             break;
         }
-        case 3:
+        case 3: {
+            int shown = 0;
             for (int i = 0; i < leaveCount; i++) {
-                if (leaves[i].empId == me.empId)
-                    cout << leaves[i].fromDate << " to " << leaves[i].toDate << ": " << leaves[i].status << "\n";
+                if (leaves[i].empId != me.empId) continue;
+                cout << "  " << leaves[i].fromDate << " to " << leaves[i].toDate << " (" << leaves[i].days
+                     << " days): " << leaves[i].status << "\n";
+                shown++;
             }
+            if (shown == 0) cout << "  No leave requests yet.\n";
             break;
+        }
         case 4: {
             string oldPw = ask("Old password: ");
             string newPw = ask("New password: ");
             if (changePassword(users, userCount, me.username, oldPw, newPw, error)) {
                 saveUsers("data/users.csv", users, userCount);
-                cout << "Password changed\n";
-            } else cout << "Error: " << error << "\n";
+                cout << "  Password changed.\n";
+            } else cout << "  Error: " << error << "\n";
             break;
         }
-        case 0: break;
-        default: cout << "Invalid choice\n";
         }
     }
 }
@@ -219,18 +174,21 @@ int main() {
     loadPayslips("data/payroll.csv", payslips, payCount);
     loadLeaves("data/leaves.csv", leaves, leaveCount);
     loadUsers("data/users.csv", users, userCount);
-    cout << "Payroll Manager (console)  -  " << empCount << " employees loaded\n";
+    printLine();
+    cout << "  EMPLOYEE PAYROLL MANAGEMENT SYSTEM  (" << empCount << " employees loaded)\n";
+    printLine();
     while (true) {
-        string username = ask("\nUsername (or 'quit'): ");
+        string username = ask("\nUsername (or 'quit' to exit): ");
         if (username == "quit") break;
         string password = ask("Password: ");
         int index = -1;
         if (!checkLogin(users, userCount, username, password, index)) {
-            cout << "Wrong username or password\n";
+            cout << "  Wrong username or password.\n";
             continue;
         }
         if (users[index].role == "admin") adminMenu();
         else employeeMenu(users[index]);
     }
+    cout << "Goodbye!\n";
     return 0;
 }

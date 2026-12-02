@@ -1,0 +1,151 @@
+------------------------------------------------------------
+  EMPLOYEE PAYROLL MANAGEMENT SYSTEM  (50 employees loaded)
+------------------------------------------------------------
+
+Username (or 'quit' to exit): Password:   Wrong username or password.
+
+Username (or 'quit' to exit): Password: 
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice:   Invalid input. Please enter a number from 0 to 12.
+Choice:   Invalid input. Please enter a number from 0 to 12.
+Choice: Search name or ID: ID      Name                  Department   Salary      Status
+------------------------------------------------------------
+EMP002  Ayesha Butt           Engineering  145000      Active
+1 employee(s)
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Search name or ID:   No employees found.
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Name:   1. Engineering
+  2. Sales
+  3. Operations
+  4. Finance
+  5. HR
+Department number: Designation: Basic salary (PKR):   Invalid input. Please enter a number of at least 1.
+Basic salary (PKR): Phone (03xx-xxxxxxx): Join date (YYYY-MM-DD):   Added EMP051.
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Employee ID (e.g. EMP001): Month (YYYY-MM): Present days: Absent days: Leave days: Overtime hours: Bonus (PKR):   Error: Present + absent + leave must add up to 26 (now 27)
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Month (YYYY-MM):   Payroll for 2026-11 created for 47 employees.
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Month (YYYY-MM):   Error: Payroll for 2026-11 is already processed (month is locked)
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Month (YYYY-MM):   ! EMP012: Overtime of 64 hours is above the 60 hour limit
+  ! EMP025: Net pay jumped 37% compared to last month
+  ! EMP007: Same phone number as EMP042 (0300-1001350)
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Employee ID: Month (YYYY-MM):   Payslip not found.
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: Employee ID: Month (YYYY-MM): ------------------------------------------------------------
+PAYSLIP  EMP001  for 2026-11
+------------------------------------------------------------
+Basic                   236000.00
+House rent (45%)        106200.00
+Medical (10%)           23600.00
+Conveyance              5000.00
+Overtime                3403.85
+Bonus                   0.00
+GROSS PAY               374203.85
+Absent deduction        0.00
+Provident fund (5%)     11800.00
+Tax (simplified)        52945.87
+Total deductions        64745.87
+NET PAY                 309457.98
+------------------------------------------------------------
+
+=============== ADMIN MENU ===============
+ 1. View all employees      7. View payroll register
+ 2. Search employee         8. View one payslip
+ 3. Add employee            9. Anomaly flags
+ 4. Update employee        10. Leave requests
+ 5. Deactivate employee    11. Sort employees
+ 6. Enter attendance        12. Run payroll
+ 0. Logout
+Choice: 
+Username (or 'quit' to exit): Password: 
+=== EMPLOYEE MENU (EMP001) ===
+1. My payslips
+2. Request leave
+3. My leave requests
+4. Change password
+0. Logout
+Choice: From (YYYY-MM-DD): To (YYYY-MM-DD): Reason:   Error: End date must be on or after the start date
+
+=== EMPLOYEE MENU (EMP001) ===
+1. My payslips
+2. Request leave
+3. My leave requests
+4. Change password
+0. Logout
+Choice: 
+Username (or 'quit' to exit): Goodbye!
