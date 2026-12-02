@@ -56,7 +56,7 @@ export default function LeaveRequests({ notify }) {
         <div role="tablist" className="flex gap-2 mb-4">
           {['Pending', 'All'].map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)}
-              className={`min-h-[44px] px-5 rounded-full text-sm font-medium ${tab === t ? 'bg-navy text-white' : 'bg-white/80 text-slate-700 border border-line'}`}>
+              className={`min-h-[44px] px-5 rounded-full text-sm font-medium ${tab === t ? 'bg-navy text-on-navy' : 'bg-card/80 text-slate-700 border border-line'}`}>
               {t === 'Pending' ? `Pending (${pendingCount})` : 'All'}
             </button>
           ))}

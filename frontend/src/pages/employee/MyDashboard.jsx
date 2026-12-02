@@ -33,11 +33,11 @@ export default function MyDashboard({ openPayslip, goTo }) {
           </p>
           <p className="text-sm text-muted mt-1 mb-5">Hours worked in {formatMonth(data.attendanceMonth)} · latest net pay</p>
           <div className="flex gap-2 text-sm">
-            <div className="bg-accent rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: att.presentDays }}>
+            <div className="bg-accent text-[#1F1F1F] rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: att.presentDays }}>
               {att.presentDays} present
             </div>
             {att.absentDays > 0 && (
-              <div className="bg-navy text-white rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: Math.max(att.absentDays, 4) }}>
+              <div className="bg-navy text-on-navy rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: Math.max(att.absentDays, 4) }}>
                 {att.absentDays} absent
               </div>
             )}

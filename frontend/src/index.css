@@ -1,6 +1,9 @@
 /* Global styles: Tailwind + our colours and font (warm grey-to-yellow theme) */
 @import "tailwindcss";
 
+/* "dark:" classes follow the .dark class on <html> (set by the toggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Outfit", system-ui, sans-serif;
   --color-navy: #1F1F1F;     /* dark pills: active menu item, primary buttons */
@@ -10,12 +13,42 @@
   --color-page: #F1F1F0;
   --color-line: #ECEBE7;     /* soft card borders */
   --color-muted: #6B6B6B;
+  --color-card: #FFFFFF;      /* inputs, white buttons, payslip paper */
+  --color-surface: #FBFAF7;   /* pop-ups and the phone menu sheet */
+  --color-on-navy: #FFFFFF;   /* text on dark pills */
+}
+
+/* ---------- Dark mode: near-black background, dark cards, same yellow accent ---------- */
+/* App.jsx adds the class "dark" to <html> when dark mode is on. */
+.dark {
+  color-scheme: dark;              /* dark date pickers and scrollbars */
+  --color-navy: #F2F1EC;           /* main text and pills become light */
+  --color-brand: #F2F1EC;
+  --color-on-navy: #141414;        /* text on light pills becomes dark */
+  --color-card: #232322;
+  --color-surface: #1C1C1B;
+  --color-line: #2E2E2C;
+  --color-muted: #A3A29C;
+  --color-accent-soft: #3B3214;
+  --color-page: #121212;
+  --color-slate-100: #2A2A28;
+  --color-slate-300: #4A4A47;
+  --color-slate-500: #A3A29C;
+  --color-slate-600: #B5B4AE;
+  --color-slate-700: #CFCEC8;
+  --color-slate-800: #E2E1DB;
+  --color-slate-900: #F2F1EC;
 }
 
 body {
   min-height: 100vh;
-  color: #1F1F1F;
+  color: var(--color-navy);
+  transition: background-color 0.2s, color 0.2s;
   background: linear-gradient(135deg, #E6E7EA 0%, #F2F1EE 45%, #FBF1CF 100%) fixed;
+}
+
+.dark body {
+  background: linear-gradient(135deg, #0E0E0E 0%, #161615 55%, #241F0E 100%) fixed;
 }
 
 /* Frosted card used everywhere */
@@ -26,10 +59,21 @@ body {
   box-shadow: 0 8px 30px rgba(31, 31, 31, 0.05);
 }
 
+.dark .glass {
+  background: rgba(30, 30, 29, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
 /* Grey diagonal stripes, like the empty part of the progress bars */
 .hatch {
   background-color: #EEEDEA;
   background-image: repeating-linear-gradient(135deg, #D6D5D1 0 1.5px, transparent 1.5px 7px);
+}
+
+.dark .hatch {
+  background-color: #2A2A28;
+  background-image: repeating-linear-gradient(135deg, #3C3C39 0 1.5px, transparent 1.5px 7px);
 }
 
 /* Visible keyboard focus for accessibility */
@@ -41,7 +85,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 /* Print / Save as PDF: hide the menu and buttons, show only the payslip */
 @media print {
   .no-print { display: none !important; }
-  body { background: white; }
+  body, .dark body { background: white; color: #1F1F1F; }
+  /* Always print the payslip in light colours, even in dark mode */
+  .dark {
+    --color-navy: #1F1F1F; --color-card: #FFFFFF; --color-line: #ECEBE7;
+    --color-muted: #6B6B6B; --color-slate-500: #64748B; --color-slate-900: #0F172A;
+  }
   main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
   .payslip { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
   @page { margin: 16mm; }

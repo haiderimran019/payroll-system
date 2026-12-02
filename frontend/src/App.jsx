@@ -4,10 +4,11 @@
 // No router: a "page" state variable picks the page, and the
 // menu items change depending on the role (admin or employee).
 // =============================================================
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { logout } from './api.js'
 import Sidebar from './components/Sidebar.jsx'
 import Login from './pages/Login.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
 import { PageTitle } from './components/Status.jsx'
 import Dashboard from './pages/admin/Dashboard.jsx'
 import Employees from './pages/admin/Employees.jsx'
@@ -46,7 +47,30 @@ function savedUser() {
   return text ? JSON.parse(text) : null
 }
 
+// Reads the saved theme, or uses the computer's setting the first time
+function savedTheme() {
+  try {
+    const saved = localStorage.getItem('theme')
+    if (saved) return saved === 'dark'
+  } catch {
+    // storage blocked: fall back to the system setting
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+}
+
 export default function App() {
+  const [dark, setDark] = useState(savedTheme())
+
+  // Whenever "dark" changes: add/remove the "dark" class on <html> and remember the choice
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+    try {
+      localStorage.setItem('theme', dark ? 'dark' : 'light')
+    } catch {
+      // storage blocked: the theme still works for this visit
+    }
+  }, [dark])
+
   const [user, setUser] = useState(savedUser())
   const [page, setPage] = useState(user && user.role === 'admin' ? 'dashboard' : 'my-dashboard')
   const [payslip, setPayslip] = useState(null)   // payslip being viewed (or null)
@@ -74,7 +98,16 @@ export default function App() {
     setPage(key)
   }
 
-  if (!user) return <Login onLogin={handleLogin} />
+  const toggleTheme = () => setDark(!dark)
+
+  if (!user) {
+    return (
+      <>
+        <div className="no-print fixed top-4 right-4 z-40"><ThemeToggle dark={dark} onToggle={toggleTheme} /></div>
+        <Login onLogin={handleLogin} />
+      </>
+    )
+  }
 
   // Picks the component for the current page
   function renderPage() {
@@ -99,10 +132,10 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <Sidebar items={user.role === 'admin' ? ADMIN_MENU : EMPLOYEE_MENU} page={page}
-        onNavigate={navigate} user={user} onLogout={handleLogout} />
+        onNavigate={navigate} user={user} onLogout={handleLogout} dark={dark} onToggleTheme={toggleTheme} />
       <main className="px-4 pt-6 pb-28 lg:px-8 lg:pt-10 lg:pb-12 max-w-[1400px] mx-auto">{renderPage()}</main>
       {toast && (
-        <div role="status" className="no-print fixed bottom-24 lg:bottom-6 right-4 left-4 md:left-auto z-50 bg-navy text-white px-5 py-3 rounded-full shadow-lg text-sm font-medium">
+        <div role="status" className="no-print fixed bottom-24 lg:bottom-6 right-4 left-4 md:left-auto z-50 bg-navy text-on-navy px-5 py-3 rounded-full shadow-lg text-sm font-medium">
           {toast}
         </div>
       )}

@@ -18,7 +18,7 @@ export default function Table({ columns, rows, emptyText = 'Nothing to show', fo
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={row.id || row.empId || i} className="border-b border-line last:border-0 hover:bg-white/60">
+            <tr key={row.id || row.empId || i} className="border-b border-line last:border-0 hover:bg-card/60">
               {columns.map((c) => (
                 <td key={c.key} className={`py-3 px-3 whitespace-nowrap ${c.align === 'right' ? 'text-right' : ''}`}>
                   {c.render ? c.render(row) : row[c.key]}

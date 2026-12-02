@@ -22,7 +22,7 @@ export default function PayslipView({ payslip, onBack }) {
         <Button onClick={() => window.print()}>Print / Save as PDF</Button>
       </div>
 
-      <article className="payslip bg-white border border-line rounded-[28px] p-6 md:p-10 max-w-3xl">
+      <article className="payslip bg-card border border-line rounded-[28px] p-6 md:p-10 max-w-3xl">
         <header className="flex flex-wrap justify-between gap-4 border-b-2 border-navy pb-4 mb-6">
           <div>
             <p className="text-2xl font-semibold text-navy">Payroll Manager</p>
@@ -66,8 +66,8 @@ export default function PayslipView({ payslip, onBack }) {
         </div>
 
         <div className="mt-8 bg-accent rounded-[24px] p-5 flex flex-wrap justify-between items-center gap-2">
-          <p className="font-medium text-navy">Net pay</p>
-          <p className="text-4xl font-light tracking-tight text-navy">{formatMoneyExact(p.netPay)}</p>
+          <p className="font-medium text-[#1F1F1F]">Net pay</p>
+          <p className="text-4xl font-light tracking-tight text-[#1F1F1F]">{formatMoneyExact(p.netPay)}</p>
         </div>
         <p className="text-xs text-slate-500 mt-4">Tax: simplified slabs for this project, not official tax law. This is a computer-generated payslip.</p>
       </article>

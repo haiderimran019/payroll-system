@@ -106,7 +106,7 @@ export default function Dashboard({ goTo }) {
           ) : (
             <ul className="space-y-2">
               {data.flags.map((f, i) => (
-                <li key={i} className="bg-[#FFF7ED] text-[#9A3412] rounded-2xl px-4 py-3 text-sm">
+                <li key={i} className="bg-[#FFF7ED] text-[#9A3412] dark:bg-[#3A2312] dark:text-[#FDBA74] rounded-2xl px-4 py-3 text-sm">
                   <span className="font-medium">{f.empId} · {f.name}</span>
                   <span className="block mt-0.5">{f.message}</span>
                 </li>
