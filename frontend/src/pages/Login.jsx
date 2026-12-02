@@ -33,11 +33,11 @@ export default function Login({ onLogin }) {
     <main className="min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-6">
-          <div className="w-12 h-12 bg-brand rounded-xl text-white text-xl font-bold flex items-center justify-center mx-auto">P</div>
-          <h1 className="text-2xl font-bold mt-3">Payroll Manager</h1>
-          <p className="text-slate-500 text-sm">Sign in to continue</p>
+          <div className="w-14 h-14 bg-navy rounded-2xl text-accent text-2xl font-bold flex items-center justify-center mx-auto">P</div>
+          <h1 className="text-4xl font-light tracking-tight mt-4">Payroll Manager</h1>
+          <p className="text-muted text-sm mt-1">Salaries, attendance and leave in one place</p>
         </div>
-        <form onSubmit={handleSubmit} className="bg-white border border-line rounded-xl p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="glass rounded-[28px] p-6 space-y-4">
           <Input id="username" label="Username" value={username} autoComplete="username"
             onChange={(e) => setUsername(e.target.value)} />
           <Input id="password" label="Password" type="password" value={password} autoComplete="current-password"
@@ -45,10 +45,10 @@ export default function Login({ onLogin }) {
           <ErrorMessage message={error} />
           <Button type="submit" loading={saving} className="w-full">Sign in</Button>
         </form>
-        <div className="mt-4 bg-white border border-line rounded-xl p-4 text-sm">
-          <p className="font-semibold mb-2">Demo accounts</p>
-          <p className="text-slate-600">Admin: <code className="bg-slate-100 px-1 rounded">admin</code> / <code className="bg-slate-100 px-1 rounded">admin123</code></p>
-          <p className="text-slate-600 mt-1">Employee: <code className="bg-slate-100 px-1 rounded">emp001</code> / <code className="bg-slate-100 px-1 rounded">pass123</code></p>
+        <div className="mt-4 glass rounded-[28px] p-5 text-sm">
+          <p className="text-xs tracking-[0.18em] uppercase text-muted mb-2">Demo accounts</p>
+          <p className="text-slate-600">Admin: <code className="bg-accent-soft px-1.5 rounded">admin</code> / <code className="bg-accent-soft px-1.5 rounded">admin123</code></p>
+          <p className="text-slate-600 mt-1">Employee: <code className="bg-accent-soft px-1.5 rounded">emp001</code> / <code className="bg-accent-soft px-1.5 rounded">pass123</code></p>
         </div>
       </div>
     </main>

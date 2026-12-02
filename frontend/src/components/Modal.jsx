@@ -8,7 +8,7 @@ export default function Modal({ title, onClose, children }) {
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="bg-white rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6"
+        className="bg-[#FBFAF7] rounded-[28px] w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-4">

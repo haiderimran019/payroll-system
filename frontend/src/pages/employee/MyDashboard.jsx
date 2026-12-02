@@ -23,7 +23,33 @@ export default function MyDashboard({ openPayslip, goTo }) {
 
   return (
     <div>
-      <PageTitle title={'Welcome, ' + data.name.split(' ')[0]} subtitle="Your pay and attendance at a glance." />
+      <PageTitle title={'Hello, ' + data.name.split(' ')[0]} subtitle="Your pay and attendance at a glance." />
+
+      {/* Big number + split bar: present / absent / leave days this month */}
+      {att && (
+        <Card className="mb-6">
+          <p className="text-4xl md:text-5xl font-light tracking-tight">
+            {att.presentDays * 8} hrs <span className="text-muted">/</span> {latest ? formatMoney(latest.netPay) : '—'}
+          </p>
+          <p className="text-sm text-muted mt-1 mb-5">Hours worked in {formatMonth(data.attendanceMonth)} · latest net pay</p>
+          <div className="flex gap-2 text-sm">
+            <div className="bg-accent rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: att.presentDays }}>
+              {att.presentDays} present
+            </div>
+            {att.absentDays > 0 && (
+              <div className="bg-navy text-white rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: Math.max(att.absentDays, 4) }}>
+                {att.absentDays} absent
+              </div>
+            )}
+            {att.leaveDays > 0 && (
+              <div className="hatch rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: Math.max(att.leaveDays, 4) }}>
+                {att.leaveDays} leave
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
         <StatCard label="Latest net pay" value={latest ? formatMoney(latest.netPay) : '—'} hint={latest ? formatMonth(latest.month) : 'No payslips yet'} />
         <StatCard label={'Attendance · ' + formatMonth(data.attendanceMonth)}

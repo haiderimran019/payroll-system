@@ -1,15 +1,15 @@
 // Badge: coloured status pill. Owner: Haider
 const colors = {
-  Active: 'bg-green-100 text-green-800',
-  Approved: 'bg-green-100 text-green-800',
-  Inactive: 'bg-slate-200 text-slate-700',
-  Pending: 'bg-amber-100 text-amber-800',
-  Rejected: 'bg-red-100 text-red-800',
+  Active: 'bg-[#E6F4EA] text-[#1E6B34]',
+  Approved: 'bg-[#E6F4EA] text-[#1E6B34]',
+  Inactive: 'bg-[#EEEDEA] text-[#555555]',
+  Pending: 'bg-accent-soft text-[#7A5B00]',
+  Rejected: 'bg-[#FDECEC] text-[#A12626]',
 }
 
 export default function Badge({ status }) {
   return (
-    <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-semibold ${colors[status] || colors.Inactive}`}>
+    <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium ${colors[status] || colors.Inactive}`}>
       {status}
     </span>
   )

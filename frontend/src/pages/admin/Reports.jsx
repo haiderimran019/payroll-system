@@ -34,11 +34,11 @@ export default function Reports() {
       <PageTitle title="Reports" subtitle="Costs are gross pay (before deductions)." />
       <Card title="Total payroll cost by month" className="mb-6">
         <div className="flex items-end gap-6 h-56 pt-4">
-          {dash.monthTotals.map((m) => (
+          {dash.monthTotals.map((m, i) => (
             <div key={m.month} className="flex-1 flex flex-col items-center justify-end h-full max-w-32">
               <p className="text-xs font-semibold text-slate-700 mb-1">{formatMoney(m.total)}</p>
               {/* Plain div bar: height is a percentage of the biggest month */}
-              <div className="w-full bg-brand rounded-t-lg" style={{ height: (m.total / biggest) * 80 + '%' }} />
+              <div className={`w-full rounded-2xl ${i === dash.monthTotals.length - 1 ? 'bg-accent' : 'bg-navy'}`} style={{ height: (m.total / biggest) * 80 + '%' }} />
               <p className="text-sm text-slate-600 mt-2">{shortMonth(m.month)}</p>
             </div>
           ))}

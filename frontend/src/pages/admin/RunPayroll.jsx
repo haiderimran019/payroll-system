@@ -68,7 +68,7 @@ export default function RunPayroll({ notify, openPayslip }) {
         <div className="mt-4">
           {!preview && !error && <Loading text="Checking month…" />}
           {preview && preview.locked && !result && (
-            <p className="bg-slate-100 text-slate-700 rounded-lg px-4 py-3 text-sm font-medium">
+            <p className="bg-slate-100 text-slate-700 rounded-2xl px-4 py-3 text-sm font-medium">
               Already processed: payroll for {formatMonth(month)} is locked. See Payroll History.
             </p>
           )}
@@ -92,7 +92,7 @@ export default function RunPayroll({ notify, openPayslip }) {
             <Card title={`Anomaly flags (${result.flags.length})`} className="mb-6">
               <ul className="space-y-2">
                 {result.flags.map((f, i) => (
-                  <li key={i} className="bg-[#FFF7ED] text-[#9A3412] rounded-lg px-4 py-3 text-sm">
+                  <li key={i} className="bg-[#FFF7ED] text-[#9A3412] rounded-2xl px-4 py-3 text-sm">
                     <span className="font-semibold">{f.empId} · {f.name}</span>: {f.message}
                   </li>
                 ))}

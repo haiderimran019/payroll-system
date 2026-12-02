@@ -5,7 +5,7 @@ export default function Input({ label, error, id, ...props }) {
       <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-1">{label}</label>
       <input
         id={id}
-        className={`w-full min-h-[44px] px-3 rounded-lg border bg-white text-sm ${error ? 'border-red-500' : 'border-line'}`}
+        className={`w-full min-h-[44px] px-4 rounded-2xl border bg-white/90 text-sm ${error ? 'border-red-500' : 'border-line'}`}
         {...props}
       />
       {error && <p className="text-sm text-red-600 mt-1">{error}</p>}
@@ -17,7 +17,7 @@ export function Select({ label, id, options, ...props }) {
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-medium text-slate-700 mb-1">{label}</label>
-      <select id={id} className="w-full min-h-[44px] px-3 rounded-lg border border-line bg-white text-sm" {...props}>
+      <select id={id} className="w-full min-h-[44px] px-4 rounded-2xl border border-line bg-white/90 text-sm" {...props}>
         {options.map((o) => (
           <option key={o.value} value={o.value}>{o.label}</option>
         ))}

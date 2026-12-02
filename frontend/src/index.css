@@ -1,22 +1,40 @@
-/* Global styles: Tailwind + our colours and font */
+/* Global styles: Tailwind + our colours and font (warm grey-to-yellow theme) */
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --color-navy: #0F172A;     /* sidebar */
-  --color-brand: #1D4ED8;    /* buttons, active menu item */
-  --color-page: #F4F6F9;     /* page background */
-  --color-line: #E2E8F0;     /* card borders */
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --color-navy: #1F1F1F;     /* dark pills: active menu item, primary buttons */
+  --color-brand: #1F1F1F;
+  --color-accent: #FFD54A;   /* yellow highlight */
+  --color-accent-soft: #FFF3C4;
+  --color-page: #F1F1F0;
+  --color-line: #ECEBE7;     /* soft card borders */
+  --color-muted: #6B6B6B;
 }
 
 body {
-  background: var(--color-page);
-  color: #0F172A;
+  min-height: 100vh;
+  color: #1F1F1F;
+  background: linear-gradient(135deg, #E6E7EA 0%, #F2F1EE 45%, #FBF1CF 100%) fixed;
+}
+
+/* Frosted card used everywhere */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 30px rgba(31, 31, 31, 0.05);
+}
+
+/* Grey diagonal stripes, like the empty part of the progress bars */
+.hatch {
+  background-color: #EEEDEA;
+  background-image: repeating-linear-gradient(135deg, #D6D5D1 0 1.5px, transparent 1.5px 7px);
 }
 
 /* Visible keyboard focus for accessibility */
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 3px solid #93C5FD;
+  outline: 3px solid #E0B300;
   outline-offset: 2px;
 }
 
@@ -24,7 +42,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 @media print {
   .no-print { display: none !important; }
   body { background: white; }
-  main { margin-left: 0 !important; padding: 0 !important; }
-  .payslip { border: none !important; padding: 0 !important; max-width: 100% !important; }
+  main { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
+  .payslip { border: none !important; box-shadow: none !important; padding: 0 !important; max-width: 100% !important; }
   @page { margin: 16mm; }
 }

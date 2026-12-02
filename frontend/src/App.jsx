@@ -23,21 +23,21 @@ import MyLeaves from './pages/employee/MyLeaves.jsx'
 import MyProfile from './pages/employee/MyProfile.jsx'
 
 const ADMIN_MENU = [
-  { key: 'dashboard', label: 'Dashboard' },
-  { key: 'employees', label: 'Employees' },
-  { key: 'attendance', label: 'Attendance' },
-  { key: 'run', label: 'Run Payroll' },
-  { key: 'history', label: 'Payroll History' },
-  { key: 'leaves', label: 'Leave Requests' },
-  { key: 'reports', label: 'Reports' },
-  { key: 'my-profile', label: 'Account' },
+  { key: 'dashboard', label: 'Dashboard', icon: 'home' },
+  { key: 'employees', label: 'Employees', icon: 'people' },
+  { key: 'attendance', label: 'Attendance', icon: 'calendar' },
+  { key: 'run', label: 'Run Payroll', icon: 'play' },
+  { key: 'history', label: 'History', icon: 'history' },
+  { key: 'leaves', label: 'Leaves', icon: 'leave' },
+  { key: 'reports', label: 'Reports', icon: 'chart' },
+  { key: 'my-profile', label: 'Account', icon: 'user' },
 ]
 
 const EMPLOYEE_MENU = [
-  { key: 'my-dashboard', label: 'My Dashboard' },
-  { key: 'my-payslips', label: 'My Payslips' },
-  { key: 'my-leaves', label: 'My Leaves' },
-  { key: 'my-profile', label: 'My Profile' },
+  { key: 'my-dashboard', label: 'Home', icon: 'home' },
+  { key: 'my-payslips', label: 'Payslips', icon: 'wallet' },
+  { key: 'my-leaves', label: 'Leaves', icon: 'leave' },
+  { key: 'my-profile', label: 'Profile', icon: 'user' },
 ]
 
 // Reads the saved login (if the tab was refreshed)
@@ -100,9 +100,9 @@ export default function App() {
     <div className="min-h-screen">
       <Sidebar items={user.role === 'admin' ? ADMIN_MENU : EMPLOYEE_MENU} page={page}
         onNavigate={navigate} user={user} onLogout={handleLogout} />
-      <main className="md:ml-60 p-4 md:p-8 max-w-7xl">{renderPage()}</main>
+      <main className="px-4 pt-6 pb-28 lg:px-8 lg:pt-10 lg:pb-12 max-w-[1400px] mx-auto">{renderPage()}</main>
       {toast && (
-        <div role="status" className="no-print fixed bottom-4 right-4 left-4 md:left-auto z-50 bg-green-700 text-white px-5 py-3 rounded-lg shadow-lg text-sm font-medium">
+        <div role="status" className="no-print fixed bottom-24 lg:bottom-6 right-4 left-4 md:left-auto z-50 bg-navy text-white px-5 py-3 rounded-full shadow-lg text-sm font-medium">
           {toast}
         </div>
       )}

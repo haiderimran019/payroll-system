@@ -70,7 +70,7 @@ export default function Attendance({ notify }) {
         </div>
         <ErrorMessage message={error} />
         {data && data.locked && (
-          <p className="bg-slate-100 text-slate-700 rounded-lg px-4 py-3 text-sm mb-4">
+          <p className="bg-slate-100 text-slate-700 rounded-2xl px-4 py-3 text-sm mb-4">
             Payroll for {formatMonth(month)} is already processed, so attendance is locked.
           </p>
         )}
@@ -100,7 +100,7 @@ export default function Attendance({ notify }) {
                           <label className="sr-only" htmlFor={row.empId + f.key}>{f.label} for {row.name}</label>
                           <input id={row.empId + f.key} type="number" min="0" value={row[f.key]} disabled={data.locked}
                             onChange={(e) => change(row.empId, f.key, e.target.value)}
-                            className={`min-h-[44px] rounded-lg border border-line px-2 ${f.key === 'bonus' ? 'w-28' : 'w-20'}`} />
+                            className={`min-h-[44px] rounded-xl border border-line bg-white/90 px-2 ${f.key === 'bonus' ? 'w-28' : 'w-20'}`} />
                         </td>
                       ))}
                       <td className={`py-2 px-2 font-semibold ${wrong ? 'text-red-600' : 'text-green-700'}`}>
