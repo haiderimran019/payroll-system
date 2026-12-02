@@ -35,7 +35,7 @@ export default function Login({ onLogin }) {
         <div className="text-center mb-6">
           <div className="w-14 h-14 bg-[#1F1F1F] rounded-2xl text-accent text-2xl font-bold flex items-center justify-center mx-auto">P</div>
           <h1 className="text-4xl font-light tracking-tight mt-4">Payroll Manager</h1>
-          <p className="text-muted text-sm mt-1">Salaries, attendance and leave in one place</p>
+          <p className="text-muted text-sm mt-1">Sign in to see this month's payroll</p>
         </div>
         <form onSubmit={handleSubmit} className="glass rounded-[28px] p-6 space-y-4">
           <Input id="username" label="Username" value={username} autoComplete="username"

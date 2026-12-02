@@ -5,6 +5,7 @@ import { formatMoney, formatMonth } from '../../format.js'
 import StatCard from '../../components/StatCard.jsx'
 import Button from '../../components/Button.jsx'
 import Table from '../../components/Table.jsx'
+import CountUp from '../../components/CountUp.jsx'
 import { Loading, ErrorMessage, Card, PageTitle } from '../../components/Status.jsx'
 
 export default function MyDashboard({ openPayslip, goTo }) {
@@ -23,15 +24,15 @@ export default function MyDashboard({ openPayslip, goTo }) {
 
   return (
     <div>
-      <PageTitle title={'Hello, ' + data.name.split(' ')[0]} subtitle="Your pay and attendance at a glance." />
+      <PageTitle title={'Hi, ' + data.name.split(' ')[0]} subtitle={new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} />
 
       {/* Big number + split bar: present / absent / leave days this month */}
       {att && (
         <Card className="mb-6">
           <p className="text-4xl md:text-5xl font-light tracking-tight">
-            {att.presentDays * 8} hrs <span className="text-muted">/</span> {latest ? formatMoney(latest.netPay) : '—'}
+            <CountUp value={att.presentDays * 8} /> hrs <span className="text-muted">/</span> {latest ? <CountUp value={latest.netPay} format={formatMoney} /> : '—'}
           </p>
-          <p className="text-sm text-muted mt-1 mb-5">Hours worked in {formatMonth(data.attendanceMonth)} · latest net pay</p>
+          <p className="text-sm text-muted mt-1 mb-5">Hours worked in {formatMonth(data.attendanceMonth)}, and your last take-home pay</p>
           <div className="flex gap-2 text-sm">
             <div className="bg-accent text-[#1F1F1F] rounded-full min-h-[48px] px-4 flex items-center" style={{ flex: att.presentDays }}>
               {att.presentDays} present
@@ -58,7 +59,7 @@ export default function MyDashboard({ openPayslip, goTo }) {
         <StatCard label="Leave balance" value={`${data.leave.balance} days`}
           hint={`${data.leave.used} of ${data.leave.allowed} used · ${data.leave.pending} pending`} />
       </div>
-      <Card title="Recent payslips" action={<Button variant="secondary" onClick={() => goTo('my-payslips')}>See all</Button>}>
+      <Card title="Last payslips" action={<Button variant="secondary" onClick={() => goTo('my-payslips')}>See all</Button>}>
         <Table
           columns={[
             { key: 'month', label: 'Month', render: (p) => formatMonth(p.month) },

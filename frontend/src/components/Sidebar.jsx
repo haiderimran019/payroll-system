@@ -4,6 +4,7 @@
 import { useState } from 'react'
 import Icon from './Icon.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
+import Avatar from './Avatar.jsx'
 
 // The logo: dark rounded square with a yellow "P"
 function Logo() {
@@ -40,9 +41,7 @@ export default function Sidebar({ items, page, onNavigate, user, onLogout, dark,
         </nav>
         <div className="flex items-center gap-2">
           <div className="glass rounded-full pl-2 pr-4 py-1.5 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-accent text-[#1F1F1F] text-sm font-semibold flex items-center justify-center">
-              {user.name.charAt(0)}
-            </span>
+            <Avatar name={user.name} size={32} />
             <span className="text-sm leading-tight">
               <span className="block font-medium">{user.name}</span>
               <span className="block text-xs text-muted capitalize">{user.role}{user.empId ? ' · ' + user.empId : ''}</span>

@@ -76,6 +76,76 @@ body {
   background-image: repeating-linear-gradient(135deg, #3C3C39 0 1.5px, transparent 1.5px 7px);
 }
 
+/* ---------- A little life: motion and hover effects ---------- */
+
+/* Pages and cards slide up softly when they appear */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Dots pop in one after another (delay is set in the page) */
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.3); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.pop-in { animation: pop-in 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+
+/* Bars grow from 0 to their width */
+.grow { transition: width 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* Clickable cards lift a little on hover and press down on click */
+.lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.lift:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(31, 31, 31, 0.10); }
+.lift:active { transform: translateY(-1px) scale(0.99); }
+
+/* Spotlight: a soft glow that follows the mouse inside a card.
+   App.jsx sets --x and --y on the card under the mouse. */
+.spot { position: relative; overflow: hidden; }
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), rgba(255, 213, 74, 0.22), transparent 70%);
+}
+.spot:hover::before { opacity: 1; }
+.spot > * { position: relative; }
+
+/* Cursor ring that follows the mouse (desktop only, see Cursor.jsx) */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1.5px solid rgba(31, 31, 31, 0.45);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 100;
+  transition: width 0.2s, height 0.2s, margin 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.cursor-ring.big {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  background-color: rgba(255, 213, 74, 0.25);
+  border-color: rgba(255, 213, 74, 0.9);
+}
+.dark .cursor-ring { border-color: rgba(242, 241, 236, 0.5); }
+
+/* People who prefer less motion get no animations */
+@media (prefers-reduced-motion: reduce) {
+  .fade-up, .pop-in { animation: none; }
+  .grow, .lift { transition: none; }
+  .lift:hover { transform: none; }
+  .cursor-ring { display: none; }
+}
+
 /* Visible keyboard focus for accessibility */
 button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 3px solid #E0B300;
@@ -84,7 +154,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 /* Print / Save as PDF: hide the menu and buttons, show only the payslip */
 @media print {
-  .no-print { display: none !important; }
+  .no-print, .cursor-ring { display: none !important; }
   body, .dark body { background: white; color: #1F1F1F; }
   /* Always print the payslip in light colours, even in dark mode */
   .dark {

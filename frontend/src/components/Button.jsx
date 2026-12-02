@@ -11,7 +11,7 @@ const styles = {
 export default function Button({ variant = 'primary', loading = false, children, className = '', ...props }) {
   return (
     <button
-      className={`min-h-[44px] px-5 rounded-full text-sm font-medium transition disabled:opacity-50 disabled:cursor-not-allowed ${styles[variant]} ${className}`}
+      className={`min-h-[44px] px-5 rounded-full text-sm font-medium transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${styles[variant]} ${className}`}
       disabled={loading || props.disabled}
       {...props}
     >

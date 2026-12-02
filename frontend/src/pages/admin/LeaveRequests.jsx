@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { getLeaves, setLeaveStatus } from '../../api.js'
 import Table from '../../components/Table.jsx'
 import Badge from '../../components/Badge.jsx'
+import Avatar from '../../components/Avatar.jsx'
 import Button from '../../components/Button.jsx'
 import { Loading, ErrorMessage, Card, PageTitle } from '../../components/Status.jsx'
 
@@ -34,7 +35,7 @@ export default function LeaveRequests({ notify }) {
   const pendingCount = leaves ? leaves.filter((l) => l.status === 'Pending').length : 0
 
   const columns = [
-    { key: 'name', label: 'Employee', render: (l) => <span><span className="font-medium">{l.name}</span> <span className="text-slate-500">({l.empId})</span></span> },
+    { key: 'name', label: 'Employee', render: (l) => <span className="flex items-center gap-3"><Avatar name={l.name} size={32} /><span><span className="block font-medium">{l.name}</span><span className="block text-xs text-muted">{l.empId}</span></span></span> },
     { key: 'dates', label: 'Dates', render: (l) => `${l.fromDate} → ${l.toDate}` },
     { key: 'days', label: 'Days', align: 'right' },
     { key: 'reason', label: 'Reason' },
@@ -63,7 +64,7 @@ export default function LeaveRequests({ notify }) {
         </div>
         <ErrorMessage message={error} />
         {leaves === null ? <Loading /> : (
-          <Table columns={columns} rows={shown} emptyText={tab === 'Pending' ? 'No pending requests. All caught up!' : 'No leave requests yet'} />
+          <Table columns={columns} rows={shown} emptyText={tab === 'Pending' ? 'No one is waiting for an answer.' : 'No leave requests yet.'} />
         )}
       </Card>
     </div>

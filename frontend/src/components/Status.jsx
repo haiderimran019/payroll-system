@@ -15,7 +15,7 @@ export function ErrorMessage({ message }) {
 
 export function Card({ title, action, children, className = '' }) {
   return (
-    <section className={`glass rounded-[28px] p-5 md:p-6 ${className}`}>
+    <section className={`glass spot rounded-[28px] p-5 md:p-6 ${className}`}>
       {(title || action) && (
         <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
           {title && <h2 className="text-xs tracking-[0.18em] uppercase font-medium text-muted">{title}</h2>}

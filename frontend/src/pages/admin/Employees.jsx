@@ -9,6 +9,7 @@ import Modal, { ConfirmDialog } from '../../components/Modal.jsx'
 import Input, { Select } from '../../components/Input.jsx'
 import { Loading, ErrorMessage, Card, PageTitle } from '../../components/Status.jsx'
 import EmployeeForm, { DEPARTMENTS } from './EmployeeForm.jsx'
+import Avatar from '../../components/Avatar.jsx'
 
 export default function Employees({ notify }) {
   const [list, setList] = useState(null)
@@ -47,9 +48,15 @@ export default function Employees({ notify }) {
 
   const columns = [
     { key: 'id', label: 'ID' },
-    { key: 'name', label: 'Name', render: (e) => <span className="font-medium">{e.name}</span> },
+    {
+      key: 'name', label: 'Name', render: (e) => (
+        <span className="flex items-center gap-3">
+          <Avatar name={e.name} />
+          <span><span className="block font-medium">{e.name}</span><span className="block text-xs text-muted">{e.designation}</span></span>
+        </span>
+      ),
+    },
     { key: 'department', label: 'Department' },
-    { key: 'designation', label: 'Designation' },
     { key: 'basicSalary', label: 'Basic salary', align: 'right', render: (e) => formatMoney(e.basicSalary) },
     { key: 'joinDate', label: 'Joined' },
     { key: 'active', label: 'Status', render: (e) => <Badge status={e.active ? 'Active' : 'Inactive'} /> },
@@ -65,7 +72,7 @@ export default function Employees({ notify }) {
 
   return (
     <div>
-      <PageTitle title="Employees" subtitle={list ? list.length + ' shown' : ''}
+      <PageTitle title="Employees" subtitle={list ? `${list.length} ${list.length === 1 ? 'person' : 'people'}` : ''}
         action={<Button onClick={() => setEditing({})}>+ Add employee</Button>} />
       <Card>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">

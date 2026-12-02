@@ -63,7 +63,7 @@ export default function Attendance({ notify }) {
 
   return (
     <div>
-      <PageTitle title="Attendance" subtitle="Present + absent + leave must add up to 26 working days." />
+      <PageTitle title="Attendance" subtitle="Each row has to add up to 26 working days." />
       <Card>
         <div className="max-w-xs mb-4">
           <Input id="month" label="Month" type="month" value={month} onChange={(e) => setMonth(e.target.value)} />

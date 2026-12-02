@@ -9,6 +9,7 @@ import { logout } from './api.js'
 import Sidebar from './components/Sidebar.jsx'
 import Login from './pages/Login.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
+import Cursor from './components/Cursor.jsx'
 import { PageTitle } from './components/Status.jsx'
 import Dashboard from './pages/admin/Dashboard.jsx'
 import Employees from './pages/admin/Employees.jsx'
@@ -98,6 +99,19 @@ export default function App() {
     setPage(key)
   }
 
+  // Spotlight: tell the card under the mouse where the mouse is (used by the .spot CSS glow)
+  useEffect(() => {
+    function onMove(event) {
+      const card = event.target.closest('.spot')
+      if (!card) return
+      const box = card.getBoundingClientRect()
+      card.style.setProperty('--x', event.clientX - box.left + 'px')
+      card.style.setProperty('--y', event.clientY - box.top + 'px')
+    }
+    window.addEventListener('mousemove', onMove)
+    return () => window.removeEventListener('mousemove', onMove)
+  }, [])
+
   const toggleTheme = () => setDark(!dark)
 
   if (!user) {
@@ -105,6 +119,7 @@ export default function App() {
       <>
         <div className="no-print fixed top-4 right-4 z-40"><ThemeToggle dark={dark} onToggle={toggleTheme} /></div>
         <Login onLogin={handleLogin} />
+        <Cursor />
       </>
     )
   }
@@ -133,7 +148,8 @@ export default function App() {
     <div className="min-h-screen">
       <Sidebar items={user.role === 'admin' ? ADMIN_MENU : EMPLOYEE_MENU} page={page}
         onNavigate={navigate} user={user} onLogout={handleLogout} dark={dark} onToggleTheme={toggleTheme} />
-      <main className="px-4 pt-6 pb-28 lg:px-8 lg:pt-10 lg:pb-12 max-w-[1400px] mx-auto">{renderPage()}</main>
+      <main key={payslip ? 'payslip' : page} className="fade-up px-4 pt-6 pb-28 lg:px-8 lg:pt-10 lg:pb-12 max-w-[1400px] mx-auto">{renderPage()}</main>
+      <Cursor />
       {toast && (
         <div role="status" className="no-print fixed bottom-24 lg:bottom-6 right-4 left-4 md:left-auto z-50 bg-navy text-on-navy px-5 py-3 rounded-full shadow-lg text-sm font-medium">
           {toast}

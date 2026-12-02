@@ -5,6 +5,7 @@ import { formatMoney, formatMonth } from '../../format.js'
 import Input from '../../components/Input.jsx'
 import Button from '../../components/Button.jsx'
 import Table from '../../components/Table.jsx'
+import Avatar from '../../components/Avatar.jsx'
 import { Loading, ErrorMessage, Card, PageTitle } from '../../components/Status.jsx'
 
 export default function PayrollHistory({ openPayslip, notify }) {
@@ -38,7 +39,7 @@ export default function PayrollHistory({ openPayslip, notify }) {
 
   const columns = [
     { key: 'empId', label: 'ID' },
-    { key: 'name', label: 'Name', render: (r) => <span className="font-medium">{r.name}</span> },
+    { key: 'name', label: 'Name', render: (r) => <span className="flex items-center gap-3"><Avatar name={r.name} size={32} /><span className="font-medium">{r.name}</span></span> },
     { key: 'department', label: 'Department' },
     { key: 'basic', label: 'Basic', align: 'right', render: (r) => formatMoney(r.basic) },
     { key: 'gross', label: 'Gross', align: 'right', render: (r) => formatMoney(r.gross) },
