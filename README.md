@@ -1,5 +1,7 @@
 # Employee Payroll Management System
 
+[![CI](https://github.com/haiderimran019/payroll-system/actions/workflows/ci.yml/badge.svg)](https://github.com/haiderimran019/payroll-system/actions/workflows/ci.yml)
+
 A Programming Fundamentals lab project (Air University, Semester 1). The core of the system is written in **simple C++** (structs, arrays, loops, functions, file handling). The C++ code keeps all data in CSV files and calculates salaries, tax and deductions. A small C++ web server lets a **React** website use the same functions, and a console version provides a menu-driven backup.
 
 **Live site:** https://payroll-system-zeta-two.vercel.app (the backend needs to be running on Render; see Deployment)
