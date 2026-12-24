@@ -16,6 +16,7 @@ string nextEmployeeId(Employee list[], int count);
 bool addEmployee(Employee list[], int &count, Employee newEmp, string &error);
 bool editEmployee(Employee list[], int count, string id, Employee updated, string &error);
 bool deactivateEmployee(Employee list[], int count, string id, string &error);
+bool isActiveUser(User user, Employee list[], int count);
 void searchByName(Employee list[], int count, string text, Employee result[], int &resultCount);
 void filterByDepartment(Employee list[], int count, string dept, Employee result[], int &resultCount);
 void sortEmployees(Employee list[], int count, string sortBy);

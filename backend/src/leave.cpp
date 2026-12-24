@@ -9,29 +9,45 @@
 #include <cctype>
 #include <cstdlib>
 
-// Checks a date looks like "YYYY-MM-DD"
-// VIVA: I check the length, the two dashes and that the month is 1-12 and the day is 1-31.
+// True if the year has a 29 February
+// VIVA: A leap year divides by 4, except centuries, which must divide by 400 (2000 yes, 2100 no).
+bool isLeapYear(int year) {
+    return (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+}
+
+// Gives the number of days in one month, e.g. 28 or 29 for February
+// VIVA: An array holds the normal lengths, and February gets one extra day in a leap year.
+int daysInMonth(int year, int month) {
+    int days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    if (month == 2 && isLeapYear(year)) return 29;
+    return days[month - 1];
+}
+
+// Checks a date looks like "YYYY-MM-DD" and really exists (so 2026-02-31 is refused)
+// VIVA: I check the length, the two dashes, that the month is 1-12 and that the month has that many days.
 bool isValidDate(string date) {
     if (date.length() != 10 || date[4] != '-' || date[7] != '-') return false;
     for (int i = 0; i < 10; i++) {
         if (i != 4 && i != 7 && !isdigit(date[i])) return false;
     }
+    int year = atoi(date.substr(0, 4).c_str());
     int month = atoi(date.substr(5, 2).c_str());
     int day = atoi(date.substr(8, 2).c_str());
-    return month >= 1 && month <= 12 && day >= 1 && day <= 31;
+    if (month < 1 || month > 12) return false;
+    return day >= 1 && day <= daysInMonth(year, month);
 }
 
 // Turns a date into a day count so two dates can be subtracted
-// Input: "YYYY-MM-DD"  Returns: number of days since year 0 (roughly)
+// Input: "YYYY-MM-DD"  Returns: number of days since the start of year 1
 // VIVA: I add up days for the years, the months before this month, and the day itself.
 int dayNumber(string date) {
     int year = atoi(date.substr(0, 4).c_str());
     int month = atoi(date.substr(5, 2).c_str());
     int day = atoi(date.substr(8, 2).c_str());
-    int daysInMonth[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    int total = year * 365 + year / 4;   // simple leap-year estimate
-    for (int m = 0; m < month - 1; m++) {
-        total += daysInMonth[m];
+    int past = year - 1;   // full years before this one, plus one extra day for each leap year
+    int total = past * 365 + past / 4 - past / 100 + past / 400;
+    for (int m = 1; m < month; m++) {
+        total += daysInMonth(year, m);
     }
     return total + day;
 }
@@ -44,7 +60,7 @@ bool createLeave(LeaveRequest list[], int &count, string empId, string fromDate,
                  string toDate, string reason, string &error) {
     if (count >= MAX_LEAVES) { error = "Leave list is full"; return false; }
     if (!isValidDate(fromDate) || !isValidDate(toDate)) {
-        error = "Dates must look like YYYY-MM-DD";
+        error = "Dates must be real dates like YYYY-MM-DD";
         return false;
     }
     int days = dayNumber(toDate) - dayNumber(fromDate) + 1;  // both days count

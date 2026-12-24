@@ -14,6 +14,21 @@
 
 const int ANNUAL_LEAVE_DAYS = 20;   // paid leave allowed per year
 
+LeaveRequest myLeaves[MAX_LEAVES];   // working copy for one employee's leaves
+
+// Builds the list of one employee's payslips, newest month first
+// VIVA: I put each payslip in front of the first older month (insertion sort), so the order is always right.
+json payslipsNewestFirst(string empId) {
+    json list = json::array();
+    for (int i = 0; i < payCount; i++) {
+        if (payslips[i].empId != empId) continue;
+        int place = 0;
+        while (place < (int)list.size() && list[place]["month"].get<string>() > payslips[i].month) place++;
+        list.insert(list.begin() + place, payslipToJson(payslips[i]));
+    }
+    return list;
+}
+
 // Adds all employee routes
 // VIVA: Each route first checks the token belongs to an employee, then only reads that employee's records.
 void addEmployeeRoutes(httplib::Server &server) {
@@ -36,10 +51,8 @@ void addEmployeeRoutes(httplib::Server &server) {
         if (!requireEmployee(req, res, s)) return;
         json d;
         d["name"] = employeeName(s.empId);
-        d["recentPayslips"] = json::array();
-        for (int i = payCount - 1; i >= 0 && d["recentPayslips"].size() < 3; i--) {  // newest first
-            if (payslips[i].empId == s.empId) d["recentPayslips"].push_back(payslipToJson(payslips[i]));
-        }
+        d["recentPayslips"] = payslipsNewestFirst(s.empId);
+        while (d["recentPayslips"].size() > 3) d["recentPayslips"].erase(3);
         string month = latestAttendanceMonth(attendance, attCount);
         int a = findAttendanceIndex(attendance, attCount, s.empId, month);
         d["attendanceMonth"] = month;
@@ -64,11 +77,7 @@ void addEmployeeRoutes(httplib::Server &server) {
         lock_guard<mutex> guard(dataLock);
         Session s;
         if (!requireEmployee(req, res, s)) return;
-        json list = json::array();
-        for (int i = payCount - 1; i >= 0; i--) {
-            if (payslips[i].empId == s.empId) list.push_back(payslipToJson(payslips[i]));
-        }
-        sendJson(res, list);
+        sendJson(res, payslipsNewestFirst(s.empId));
     });
 
     // GET /api/me/payslips/:month: one of my payslips -> findPayslip (Fahad)
@@ -86,10 +95,10 @@ void addEmployeeRoutes(httplib::Server &server) {
         lock_guard<mutex> guard(dataLock);
         Session s;
         if (!requireEmployee(req, res, s)) return;
+        int count = 0;
+        getLeavesForEmployee(leaves, leaveCount, s.empId, myLeaves, count);
         json list = json::array();
-        for (int i = leaveCount - 1; i >= 0; i--) {
-            if (leaves[i].empId == s.empId) list.push_back(leaveToJson(leaves[i]));
-        }
+        for (int i = count - 1; i >= 0; i--) list.push_back(leaveToJson(myLeaves[i]));  // newest first
         sendJson(res, list);
     });
 

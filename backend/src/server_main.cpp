@@ -95,6 +95,15 @@ bool requireEmployee(const httplib::Request &req, httplib::Response &res, Sessio
     return true;
 }
 
+// Logs one employee out everywhere
+// VIVA: I loop over the session map and erase every token that belongs to this employee.
+void endSessions(string empId) {
+    for (auto it = sessions.begin(); it != sessions.end();) {
+        if (it->second.empId == empId) it = sessions.erase(it);
+        else ++it;
+    }
+}
+
 // Gives an employee's name from their ID
 // VIVA: Uses Muzammil's linear search to find the employee.
 string employeeName(string empId) {
@@ -156,6 +165,10 @@ void addPublicRoutes(httplib::Server &server) {
         int index = -1;
         if (!checkLogin(users, userCount, getText(body, "username"), getText(body, "password"), index)) {
             sendError(res, 401, "Wrong username or password");  // never say which one was wrong
+            return;
+        }
+        if (!isActiveUser(users[index], employees, empCount)) {
+            sendError(res, 403, "This account is no longer active");
             return;
         }
         string token = makeToken();
@@ -225,6 +238,9 @@ int main() {
     addEmployeeRoutes(server);
 
     cout << "Loaded " << empCount << " employees. Server running on port " << port << endl;
-    server.listen("0.0.0.0", port);
+    if (!server.listen("0.0.0.0", port)) {
+        cerr << "Could not listen on port " << port << ". Is another program using it?" << endl;
+        return 1;
+    }
     return 0;
 }

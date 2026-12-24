@@ -64,6 +64,15 @@ json buildDashboard() {
             for (int k = 0; k < 5; k++) if (e != -1 && employees[e].department == depts[k]) deptCost[k] += payslips[i].gross;
         }
     }
+    // Bubble sort the months, so the chart is in date order even if an older month was run last
+    for (int pass = 0; pass < monthCount - 1; pass++) {
+        for (int m = 0; m < monthCount - 1 - pass; m++) {
+            if (months[m] > months[m + 1]) {
+                swap(months[m], months[m + 1]);
+                swap(monthCost[m], monthCost[m + 1]);
+            }
+        }
+    }
     int flagCount = 0;
     checkAnomalies(currentMonth, employees, empCount, attendance, attCount, payslips, payCount, dashFlags, flagCount);
 
@@ -147,6 +156,7 @@ void addAdminRoutes(httplib::Server &server) {
         string error;
         if (!deactivateEmployee(employees, empCount, req.path_params.at("id"), error)) { sendError(res, 400, error); return; }
         saveEmployees("data/employees.csv", employees, empCount);
+        endSessions(req.path_params.at("id"));   // log them out straight away
         sendJson(res, {{"ok", true}});
     });
 

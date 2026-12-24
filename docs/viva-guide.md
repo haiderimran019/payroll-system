@@ -66,6 +66,7 @@ When the server starts, it loads all 5 CSV files into arrays **once**. After eve
 | `addEmployee` | Validates, rejects duplicate IDs, puts the employee in the next free slot and increases `count`. |
 | `editEmployee` | Finds the employee and overwrites the details (ID and active status stay the same). |
 | `deactivateEmployee` | Soft delete: sets `active = false` and keeps the record. |
+| `isActiveUser` | True for admins and active employees, so a deactivated employee cannot log in. |
 | `searchByName` | Copies employees whose name contains the search text into a result array. |
 | `filterByDepartment` | Copies employees of one department into a result array. |
 | `shouldSwap` + `sortEmployees` | Bubble sort by name (A–Z), salary (high → low) or join date (oldest first). |
@@ -94,9 +95,9 @@ When the server starts, it loads all 5 CSV files into arrays **once**. After eve
 | `validateAttendance` | No negatives, and present + absent + leave must equal 26. |
 | `findAttendanceIndex` | Linear search by employee + month. |
 | `saveAttendanceRecord` | Updates the record if it exists, otherwise adds it at the end. |
-| `getAttendanceByMonth` | Copies one month's records into a result array. |
 | `latestAttendanceMonth` | Biggest "YYYY-MM" string = newest month. |
-| `isValidDate`, `dayNumber` | Check a date and turn it into a day count so two dates can be subtracted. |
+| `isLeapYear`, `daysInMonth` | Give February 29 days in a leap year. |
+| `isValidDate`, `dayNumber` | Check that a date really exists and turn it into a day count so two dates can be subtracted. |
 | `createLeave` | Validates dates and reason, counts days, gives the next ID, status "Pending". |
 | `updateLeaveStatus` | Changes a Pending request to Approved or Rejected. |
 | `getLeavesForEmployee`, `countPendingLeaves` | Filter by employee / count pending ones. |
