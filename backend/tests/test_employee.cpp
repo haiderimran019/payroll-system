@@ -3,7 +3,7 @@
 // What it does: Tests add, edit, deactivate, search and sort.
 // Owner: Muzammil
 // PF concepts: arrays, structs, functions
-// Build: g++ -std=c++17 -Iinclude tests/test_employee.cpp src/employee.cpp -o tests/employee_test
+// Build: g++ -std=c++17 -Iinclude tests/test_employee.cpp src/employee.cpp src/leave.cpp -o tests/employee_test
 // =============================================================
 #include "employee.h"
 #include <iostream>
@@ -40,6 +40,8 @@ int main() {
     check(!addEmployee(list, count, sample("EMP001", "Copy", 1000, "2020-01-01"), error), "duplicate ID refused");
     check(!addEmployee(list, count, sample("EMP009", "", 1000, "2020-01-01"), error), "empty name refused");
     check(!addEmployee(list, count, sample("EMP009", "Neg", -5, "2020-01-01"), error), "negative salary refused");
+    check(!addEmployee(list, count, sample("EMP009", "Date", 1000, "20,1-0a-zz"), error), "join date with letters refused");
+    check(!addEmployee(list, count, sample("EMP009", "Date", 1000, "2020-02-30"), error), "30 February refused");
     check(count == 3, "count is 3");
     check(findEmployeeIndex(list, count, "EMP002") == 1, "linear search finds EMP002");
     check(findEmployeeIndex(list, count, "EMP999") == -1, "missing ID gives -1");
@@ -61,6 +63,9 @@ int main() {
     check(list[findEmployeeIndex(list, count, "EMP002")].basicSalary == 95000, "salary updated");
     check(deactivateEmployee(list, count, "EMP003", error), "deactivate works");
     check(!deactivateEmployee(list, count, "EMP003", error), "cannot deactivate twice");
+    User admin = {"admin", "", "admin", ""}, active = {"emp002", "", "employee", "EMP002"}, left = {"emp003", "", "employee", "EMP003"};
+    check(isActiveUser(admin, list, count) && isActiveUser(active, list, count), "admin and active employee may log in");
+    check(!isActiveUser(left, list, count), "deactivated employee may not log in");
 
     cout << passed << " passed, " << failed << " failed" << endl;
     return failed == 0 ? 0 : 1;
