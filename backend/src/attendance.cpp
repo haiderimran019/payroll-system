@@ -71,18 +71,6 @@ bool saveAttendanceRecord(Attendance list[], int &count, Attendance a, string &e
     return true;
 }
 
-// Copies all records of one month into result[]
-// VIVA: A loop with one if-statement keeps only the records whose month matches.
-void getAttendanceByMonth(Attendance list[], int count, string month, Attendance result[], int &resultCount) {
-    resultCount = 0;
-    for (int i = 0; i < count; i++) {
-        if (list[i].month == month) {
-            result[resultCount] = list[i];
-            resultCount++;
-        }
-    }
-}
-
 // Finds the newest month that has any attendance, e.g. "2026-11"
 // VIVA: "YYYY-MM" text sorts the same way as dates, so the biggest string is the latest month.
 string latestAttendanceMonth(Attendance list[], int count) {

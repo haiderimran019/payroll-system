@@ -7,10 +7,8 @@
 @theme {
   --font-sans: "Outfit", system-ui, sans-serif;
   --color-navy: #1F1F1F;     /* dark pills: active menu item, primary buttons */
-  --color-brand: #1F1F1F;
   --color-accent: #FFD54A;   /* yellow highlight */
   --color-accent-soft: #FFF3C4;
-  --color-page: #F1F1F0;
   --color-line: #ECEBE7;     /* soft card borders */
   --color-muted: #6B6B6B;
   --color-card: #FFFFFF;      /* inputs, white buttons, payslip paper */
@@ -23,14 +21,12 @@
 .dark {
   color-scheme: dark;              /* dark date pickers and scrollbars */
   --color-navy: #F2F1EC;           /* main text and pills become light */
-  --color-brand: #F2F1EC;
   --color-on-navy: #141414;        /* text on light pills becomes dark */
   --color-card: #232322;
   --color-surface: #1C1C1B;
   --color-line: #2E2E2C;
   --color-muted: #A3A29C;
   --color-accent-soft: #3B3214;
-  --color-page: #121212;
   --color-slate-100: #2A2A28;
   --color-slate-300: #4A4A47;
   --color-slate-500: #A3A29C;
