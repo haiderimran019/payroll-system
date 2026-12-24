@@ -30,6 +30,7 @@ export default function Attendance({ notify }) {
   useEffect(() => {
     if (!month) return
     setData(null)
+    setError('')
     getAttendance(month).then(setData).catch((err) => setError(err.message))
   }, [month])
 
@@ -74,7 +75,7 @@ export default function Attendance({ notify }) {
             Payroll for {formatMonth(month)} is already processed, so attendance is locked.
           </p>
         )}
-        {!data ? <Loading /> : (
+        {!data ? (!error && <Loading />) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>

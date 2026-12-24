@@ -63,7 +63,7 @@ export default function LeaveRequests({ notify }) {
           ))}
         </div>
         <ErrorMessage message={error} />
-        {leaves === null ? <Loading /> : (
+        {leaves === null ? (!error && <Loading />) : (
           <Table columns={columns} rows={shown} emptyText={tab === 'Pending' ? 'No one is waiting for an answer.' : 'No leave requests yet.'} />
         )}
       </Card>

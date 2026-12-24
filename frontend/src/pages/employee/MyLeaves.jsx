@@ -60,7 +60,7 @@ export default function MyLeaves({ notify }) {
           </form>
         </Card>
         <Card title="My requests" className="lg:col-span-2">
-          {list === null ? <Loading /> : (
+          {list === null ? (!error && <Loading />) : (
             <Table
               columns={[
                 { key: 'dates', label: 'Dates', render: (l) => `${l.fromDate} → ${l.toDate}` },

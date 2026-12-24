@@ -23,6 +23,7 @@ export default function Employees({ notify }) {
 
   // Reload the list whenever search, department or sort changes
   function load() {
+    setError('')
     getEmployees(search, dept, sort).then(setList).catch((err) => setError(err.message))
   }
   useEffect(load, [search, dept, sort])
@@ -83,7 +84,7 @@ export default function Employees({ notify }) {
             options={[{ value: 'name', label: 'Name (A–Z)' }, { value: 'salary', label: 'Salary (high → low)' }, { value: 'joinDate', label: 'Join date (oldest first)' }]} />
         </div>
         <ErrorMessage message={error} />
-        {list === null ? <Loading /> : <Table columns={columns} rows={list} emptyText="No employees match your search" />}
+        {list === null ? (!error && <Loading />) : <Table columns={columns} rows={list} emptyText="No employees match your search" />}
       </Card>
 
       {editing && (

@@ -8,6 +8,15 @@
 // Backend address comes from the VITE_API_URL environment variable
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080'
 
+// Our C++ server answers "ok" on /api/health. Login checks this first, so a password is
+// never sent if the server is asleep or if another website answers on that address.
+async function checkServer() {
+  const answer = await fetch(BASE_URL + '/api/health').then((r) => r.text()).catch(() => '')
+  if (answer !== 'ok') {
+    throw new Error('The payroll server is not online right now. Try again in a minute, or run the project on your computer (see the README).')
+  }
+}
+
 // The login token is kept in sessionStorage (cleared when the tab closes)
 export function getToken() {
   return sessionStorage.getItem('token')
@@ -37,6 +46,7 @@ async function request(method, path, body) {
 
 // ---------- Login ----------
 export async function login(username, password) {
+  await checkServer()
   const data = await request('POST', '/api/login', { username, password })
   sessionStorage.setItem('token', data.token)
   sessionStorage.setItem('user', JSON.stringify(data))
@@ -60,7 +70,6 @@ export const getAttendance = (month) => request('GET', '/api/admin/attendance?mo
 export const saveAttendance = (row) => request('POST', '/api/admin/attendance', row)
 export const runPayroll = (month) => request('POST', '/api/admin/payroll/run', { month })
 export const getPayroll = (month) => request('GET', '/api/admin/payroll?month=' + month)
-export const getFlags = (month) => request('GET', '/api/admin/flags?month=' + month)
 export const getLeaves = () => request('GET', '/api/admin/leaves')
 export const setLeaveStatus = (id, status) => request('PUT', '/api/admin/leaves/' + id, { status })
 
