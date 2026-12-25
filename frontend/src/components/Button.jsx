@@ -12,8 +12,8 @@ export default function Button({ variant = 'primary', loading = false, children,
   return (
     <button
       className={`min-h-[44px] px-5 rounded-full text-sm font-medium transition active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${styles[variant]} ${className}`}
-      disabled={loading || props.disabled}
       {...props}
+      disabled={loading || props.disabled}
     >
       {loading ? 'Please wait…' : children}
     </button>

@@ -10,6 +10,7 @@
 // =============================================================
 #include "console.h"
 #include "storage.h"
+#include "employee.h"
 #include "leave.h"
 #include "auth.h"
 #include <iostream>
@@ -24,11 +25,14 @@ LeaveRequest leaves[MAX_LEAVES];       int leaveCount = 0;
 User users[MAX_USERS];                 int userCount = 0;
 
 // Reads a whole line of text after showing a question
-// VIVA: getline reads a full line so names with spaces work.
+// VIVA: getline reads a full line so names with spaces work. If the input has ended (Ctrl+D), the program stops.
 string ask(string question) {
     cout << question;
     string answer;
-    getline(cin, answer);
+    if (!getline(cin, answer)) {
+        cout << "\nInput ended. Goodbye!\n";
+        exit(0);   // without this, the menus would repeat the same question forever
+    }
     return answer;
 }
 
@@ -36,13 +40,14 @@ string ask(string question) {
 // VIVA: I loop over each character; a letter means the input is not a number.
 bool isNumberText(string text, bool allowDot) {
     if (text == "") return false;
-    int dots = 0;
+    int dots = 0, digits = 0;
     for (int i = 0; i < (int)text.length(); i++) {
         if (text[i] == '-' && i == 0) continue;
         if (text[i] == '.' && allowDot) { dots++; continue; }
         if (!isdigit(text[i])) return false;
+        digits++;
     }
-    return dots <= 1;
+    return digits > 0 && dots <= 1;   // "-" or "." alone is not a number
 }
 
 // Keeps asking until the user types a whole number between min and max
@@ -184,6 +189,10 @@ int main() {
         int index = -1;
         if (!checkLogin(users, userCount, username, password, index)) {
             cout << "  Wrong username or password.\n";
+            continue;
+        }
+        if (!isActiveUser(users[index], employees, empCount)) {
+            cout << "  This account is no longer active.\n";
             continue;
         }
         if (users[index].role == "admin") adminMenu();

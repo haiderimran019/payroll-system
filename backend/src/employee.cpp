@@ -7,6 +7,7 @@
 //              bubble sort, input validation, loops
 // =============================================================
 #include "employee.h"
+#include "leave.h"
 #include <cstdlib>
 #include <cctype>
 
@@ -30,8 +31,8 @@ bool validateEmployee(Employee e, string &error) {
     if (e.designation == "") { error = "Designation cannot be empty"; return false; }
     if (e.basicSalary <= 0) { error = "Basic salary must be more than 0"; return false; }
     if (e.phone == "") { error = "Phone cannot be empty"; return false; }
-    if (e.joinDate.length() != 10 || e.joinDate[4] != '-' || e.joinDate[7] != '-') {
-        error = "Join date must look like YYYY-MM-DD";
+    if (!isValidDate(e.joinDate)) {
+        error = "Join date must be a real date like YYYY-MM-DD";
         return false;
     }
     return true;
@@ -102,6 +103,14 @@ bool deactivateEmployee(Employee list[], int count, string id, string &error) {
     if (!list[index].active) { error = "Employee is already inactive"; return false; }
     list[index].active = false;
     return true;
+}
+
+// Checks if a login may still be used: admins always, employees only while they are active
+// VIVA: I look up the employee behind the login, so deactivating someone also stops their login.
+bool isActiveUser(User user, Employee list[], int count) {
+    if (user.role == "admin") return true;
+    int index = findEmployeeIndex(list, count, user.empId);
+    return index != -1 && list[index].active;
 }
 
 // Copies every employee whose name contains the text into result[]

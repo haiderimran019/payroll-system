@@ -70,7 +70,6 @@ export const getAttendance = (month) => request('GET', '/api/admin/attendance?mo
 export const saveAttendance = (row) => request('POST', '/api/admin/attendance', row)
 export const runPayroll = (month) => request('POST', '/api/admin/payroll/run', { month })
 export const getPayroll = (month) => request('GET', '/api/admin/payroll?month=' + month)
-export const getFlags = (month) => request('GET', '/api/admin/flags?month=' + month)
 export const getLeaves = () => request('GET', '/api/admin/leaves')
 export const setLeaveStatus = (id, status) => request('PUT', '/api/admin/leaves/' + id, { status })
 

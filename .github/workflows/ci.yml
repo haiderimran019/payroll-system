@@ -11,16 +11,10 @@ jobs:
     defaults: {run: {working-directory: backend}}
     steps:
       - uses: actions/checkout@v4
-      - name: Build and run the C++ tests
-        run: |
-          set -e
-          cxx="g++ -std=c++17 -Wall -Iinclude"
-          $cxx tests/test_payroll.cpp src/payroll.cpp src/anomaly.cpp src/attendance.cpp src/storage.cpp src/employee.cpp -o tests/payroll_test && ./tests/payroll_test
-          $cxx tests/test_employee.cpp src/employee.cpp -o tests/employee_test && ./tests/employee_test
-          $cxx tests/test_attendance.cpp src/attendance.cpp src/leave.cpp -o tests/attendance_test && ./tests/attendance_test
-          $cxx tests/test_storage.cpp src/storage.cpp src/auth.cpp -o tests/storage_test && ./tests/storage_test
-      - run: bash build_console.sh
-      - run: bash build_server.sh
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Build everything and run all tests
+        run: ./run_tests.sh
   frontend:
     runs-on: ubuntu-latest
     defaults: {run: {working-directory: frontend}}

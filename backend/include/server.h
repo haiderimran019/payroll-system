@@ -1,7 +1,7 @@
 // =============================================================
 // File: server.h
-// What it does: Shared things for the 3 web server files
-//               (server_main.cpp, server_admin.cpp, server_me.cpp):
+// What it does: Shared things for the 4 web server files
+//               (server_main, server_admin, server_payroll, server_me):
 //               the data arrays, the session list and helper functions.
 // Owner: Haider
 // PF concepts: header files, extern variables, structs
@@ -43,6 +43,7 @@ double getNumber(json &body, string key);
 bool getSession(const httplib::Request &req, httplib::Response &res, Session &session);
 bool requireAdmin(const httplib::Request &req, httplib::Response &res, Session &session);
 bool requireEmployee(const httplib::Request &req, httplib::Response &res, Session &session);
+void endSessions(string empId);
 string employeeName(string empId);
 json employeeToJson(Employee e);
 json payslipToJson(Payslip s);

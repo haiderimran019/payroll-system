@@ -40,6 +40,10 @@ int main() {
     check(findAttendanceIndex(records, count, "EMP001", "2026-11") == 0, "find record");
     check(latestAttendanceMonth(records, count) == "2026-11", "latest month");
 
+    check(isValidDate("2028-02-29") && !isValidDate("2027-02-29") && !isValidDate("2026-04-31"), "only real dates accepted");
+    check(dayNumber("2028-01-01") - dayNumber("2027-12-31") == 1, "one day over new year in a leap year");
+    check(dayNumber("2028-03-01") - dayNumber("2028-02-28") == 2, "29 February is counted");
+
     int lc = 0;
     check(createLeave(leaves, lc, "EMP001", "2026-12-01", "2026-12-03", "Trip", error), "leave created");
     check(leaves[0].days == 3 && leaves[0].status == "Pending", "3 days and Pending");

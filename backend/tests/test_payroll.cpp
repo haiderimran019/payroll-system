@@ -4,7 +4,7 @@
 //               checks the month lock and the anomaly flags.
 // Owner: Fahad
 // PF concepts: functions, conditionals, arithmetic
-// Build: g++ -std=c++17 -Iinclude tests/test_payroll.cpp src/payroll.cpp src/anomaly.cpp src/attendance.cpp src/storage.cpp src/employee.cpp -o tests/payroll_test
+// Build: g++ -std=c++17 -Iinclude tests/test_payroll.cpp src/payroll.cpp src/anomaly.cpp src/attendance.cpp src/storage.cpp src/employee.cpp src/leave.cpp -o tests/payroll_test
 // Run from the backend folder.
 // =============================================================
 #include "payroll.h"
